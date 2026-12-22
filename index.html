@@ -1,0 +1,379 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080014">
+<!-- Title bar icon -->
+<LINK rel="icon" href="Icon.png" type="image/x-Icon">
+<title>KING</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --cyan: #00f7ff;
+    --purple: #a100ff;
+    --pink: #ff00d4;
+}
+
+body {
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    color: white;
+    background: #080014;
+}
+
+/* Animated neon background */
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+        radial-gradient(circle at 20% 30%, #4b0082 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, #001d66 0%, transparent 45%),
+        linear-gradient(135deg, #05000c, #100020, #020014);
+    animation: bgMove 8s infinite alternate;
+}
+
+@keyframes bgMove {
+    from { filter: hue-rotate(0deg); }
+    to { filter: hue-rotate(45deg); }
+}
+
+.grid {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image:
+        linear-gradient(#00f7ff12 1px, transparent 1px),
+        linear-gradient(90deg, #00f7ff12 1px, transparent 1px);
+    background-size: 45px 45px;
+    transform: perspective(400px) rotateX(55deg) scale(2);
+    transform-origin: center bottom;
+    animation: gridMove 5s linear infinite;
+}
+
+@keyframes gridMove {
+    from { background-position: 0 0; }
+    to { background-position: 0 45px; }
+}
+
+/* Floating particles */
+.particle {
+    position: fixed;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 12px var(--cyan);
+    animation: float 7s infinite linear;
+    pointer-events: none;
+}
+
+@keyframes float {
+    0% { transform: translateY(110vh); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* Main layout */
+.container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.profile-card {
+    width: 420px;
+    max-width: 100%;
+    padding: 35px 25px;
+    text-align: center;
+    background: rgba(8, 5, 25, 0.85);
+    border: 1px solid var(--cyan);
+    border-radius: 20px;
+    box-shadow:
+        0 0 15px var(--cyan),
+        0 0 40px #a100ff66,
+        inset 0 0 20px #00f7ff12;
+    animation: cardGlow 3s infinite alternate;
+}
+
+@keyframes cardGlow {
+    from { box-shadow: 0 0 15px var(--cyan), 0 0 30px #a100ff55; }
+    to { box-shadow: 0 0 30px var(--purple), 0 0 55px #00f7ff77; }
+}
+
+/* Profile picture */
+.profile-pic {
+    width: 135px;
+    height: 135px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--cyan);
+    box-shadow: 0 0 20px var(--cyan), 0 0 40px var(--purple);
+    animation: profilePulse 3s infinite alternate;
+}
+
+@keyframes profilePulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.05); }
+}
+
+h1 {
+    margin-top: 18px;
+    font-size: 42px;
+    letter-spacing: 8px;
+    color: white;
+    text-shadow: 0 0 10px var(--cyan), 0 0 25px var(--purple);
+}
+
+.status {
+    margin-top: 8px;
+    color: var(--cyan);
+    letter-spacing: 4px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.line {
+    height: 2px;
+    width: 70%;
+    margin: 20px auto;
+    background: linear-gradient(90deg, transparent, var(--cyan), var(--pink), transparent);
+    box-shadow: 0 0 10px var(--cyan);
+}
+
+h2 {
+    color: var(--cyan);
+    font-size: 17px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.about {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #c9c9d8;
+    margin-bottom: 20px;
+}
+
+/* Discord button */
+.discord {
+    display: inline-block;
+    padding: 12px 30px;
+    text-decoration: none;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, #5865F2, #8b5cf6);
+    border-radius: 8px;
+    box-shadow: 0 0 15px #5865f2;
+    transition: 0.3s;
+}
+
+.discord:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 30px #5865f2;
+}
+
+.footer {
+    margin-top: 25px;
+    font-size: 10px;
+    color: #888;
+    letter-spacing: 2px;
+}
+
+/* Music control */
+.music-control {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 15px;
+    color: var(--cyan);
+    border: 1px solid var(--cyan);
+    background: #080014dd;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 0 12px #00f7ff55;
+    font-size: 11px;
+}
+
+.music-control:hover {
+    background: #10253a;
+}
+
+@media (max-width: 480px) {
+    .profile-card {
+        padding: 28px 18px;
+    }
+
+    .profile-pic {
+        width: 110px;
+        height: 110px;
+    }
+
+    h1 {
+        font-size: 34px;
+    }
+
+    .music-control {
+        top: 10px;
+        right: 10px;
+        padding: 8px 11px;
+    }
+}
+
+@media (max-height: 650px) {
+    .profile-card {
+        padding: 15px;
+    }
+
+    .profile-pic {
+        width: 85px;
+        height: 85px;
+    }
+
+    h1 {
+        font-size: 30px;
+        margin-top: 10px;
+    }
+
+    .line {
+        margin: 12px auto;
+    }
+
+    .about {
+        margin-bottom: 12px;
+    }
+
+    .footer {
+        margin-top: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="grid"></div>
+
+<!-- Music -->
+<audio id="bgMusic" loop preload="auto">
+    <source src="DITO.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-control" id="musicBtn">
+    ♫ <span id="musicText">PLAY MUSIC</span>
+</button>
+
+<!-- Main Profile -->
+<div class="container">
+
+    <div class="profile-card">
+
+        <!-- CHANGE PROFILE IMAGE HERE -->
+        <img
+            class="profile-pic"
+            src="Clean.webp"
+            alt="KING Profile Picture"
+        >
+
+        <h1>KING</h1>
+
+        <div class="status">
+            ● ONLINE GAMER
+        </div>
+
+        <div class="line"></div>
+
+        <h2>ABOUT ME</h2>
+
+        <p class="about">
+            Welcome to my profile.
+            I'm KING, a passionate gamer who loves
+            gaming, chilling, and connecting with
+            awesome people. Stay legendary!
+        </p>
+
+        <h2>CONNECT WITH ME</h2>
+
+        <!-- CHANGE YOUR DISCORD LINK -->
+        <a
+            class="discord"
+            href="https://discord.com/users/YOUR_USER_ID"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            DISCORD
+        </a>
+
+        <div class="footer">
+            © 2026 KING | ALL RIGHTS RESERVED
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+// Animated floating particles
+for (let i = 0; i < 35; i++) {
+    const particle = document.createElement("div");
+    particle.className = "particle";
+
+    particle.style.left = Math.random() * 100 + "vw";
+    particle.style.animationDuration =
+        (4 + Math.random() * 8) + "s";
+
+    particle.style.animationDelay =
+        Math.random() * 5 + "s";
+
+    document.body.appendChild(particle);
+}
+
+// Background music
+const music = document.getElementById("bgMusic");
+const musicBtn = document.getElementById("musicBtn");
+const musicText = document.getElementById("musicText");
+
+// Browsers may block autoplay until the visitor interacts.
+async function playMusic() {
+    try {
+        await music.play();
+        musicText.textContent = "MUSIC ON";
+    } catch (error) {
+        musicText.textContent = "PLAY MUSIC";
+    }
+}
+
+// Attempt automatic playback on page load
+window.addEventListener("load", playMusic);
+
+// Music toggle
+musicBtn.addEventListener("click", async () => {
+    if (music.paused) {
+        await playMusic();
+    } else {
+        music.pause();
+        musicText.textContent = "MUSIC OFF";
+    }
+});
+</script>
+
+</body>
+</html>
