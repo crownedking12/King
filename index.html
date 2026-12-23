@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -134,7 +133,7 @@ h1 {
     font-size: 42px;
     letter-spacing: 8px;
     color: white;
-	font-family: Georgia;
+    font-family: Georgia;
     text-shadow: 0 0 20px var(--cyan), 0 0 40px var(--purple);
 }
 
@@ -168,7 +167,16 @@ h2 {
     margin-bottom: 20px;
 }
 
-/* Discord button */
+/* Connect buttons container */
+.button-group {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Discord & Connect buttons */
 .discord {
     display: inline-block;
     padding: 12px 30px;
@@ -178,14 +186,516 @@ h2 {
     font-weight: bold;
     letter-spacing: 2px;
     background: linear-gradient(90deg, #5865F2, #8b5cf6);
+    border: none;
     border-radius: 8px;
     box-shadow: 0 0 15px #5865f2;
     transition: 0.3s;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
 }
 
 .discord:hover {
     transform: scale(1.08);
     box-shadow: 0 0 30px #5865f2;
+}
+
+.btn-neon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px 24px;
+    color: #080014;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    background: linear-gradient(90deg, var(--cyan), var(--pink));
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 0 15px #00f7ff88;
+    transition: 0.25s;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+}
+
+.btn-neon:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px var(--cyan);
+}
+
+.btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 14px;
+    color: var(--cyan);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    background: rgba(8, 0, 20, 0.85);
+    border: 1px solid var(--cyan);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-outline:hover {
+    background: rgba(0, 247, 255, 0.16);
+    box-shadow: 0 0 12px #00f7ff55;
+}
+
+.btn-outline.active {
+    background: linear-gradient(90deg, var(--cyan), var(--pink));
+    color: #080014;
+    border-color: transparent;
+    box-shadow: 0 0 14px #00f7ff88;
+}
+
+.btn-danger {
+    color: #ff6be6;
+    border-color: var(--pink);
+}
+
+.btn-danger:hover {
+    background: rgba(255, 0, 212, 0.2);
+    box-shadow: 0 0 12px #ff00d466;
+}
+
+/* Popup modal box */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    background: rgba(4, 0, 12, 0.78);
+    backdrop-filter: blur(6px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-box {
+    position: relative;
+    width: 380px;
+    max-width: 100%;
+    padding: 30px 24px;
+    text-align: center;
+    background: rgba(8, 5, 25, 0.96);
+    border: 1px solid var(--cyan);
+    border-radius: 20px;
+    box-shadow:
+        0 0 20px var(--cyan),
+        0 0 45px #a100ff88,
+        inset 0 0 20px #00f7ff12;
+    transform: scale(0.92);
+    transition: transform 0.25s ease;
+}
+
+.modal-overlay.active .modal-box {
+    transform: scale(1);
+}
+
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--cyan);
+    border-radius: 50%;
+    background: #080014;
+    color: var(--cyan);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.modal-close:hover {
+    background: var(--cyan);
+    color: #080014;
+    box-shadow: 0 0 15px var(--cyan);
+}
+
+.modal-box h3 {
+    color: var(--cyan);
+    font-size: 18px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+    text-shadow: 0 0 12px var(--cyan);
+}
+
+.modal-box p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #c9c9d8;
+    margin-bottom: 18px;
+}
+
+/* ===== Visualizer & Media Player Modal ===== */
+#playerModal {
+    z-index: 120;
+}
+
+.player-modal-box {
+    width: 780px;
+    max-width: 100%;
+    max-height: 92vh;
+    overflow-y: auto;
+    padding: 22px 20px;
+    text-align: left;
+}
+
+.player-modal-box h3 {
+    text-align: center;
+    margin-bottom: 8px;
+    font-size: 17px;
+}
+
+.player-modal-box .line {
+    margin: 10px auto 14px;
+}
+
+/* Media Stage */
+.media-stage {
+    position: relative;
+    width: 100%;
+    height: 240px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: radial-gradient(circle at center, #12002b, #05000f);
+    border: 1px solid var(--cyan);
+    box-shadow: inset 0 0 25px #00f7ff22, 0 0 18px #a100ff44;
+    margin-bottom: 12px;
+}
+
+.media-stage:fullscreen,
+.media-stage:-webkit-full-screen {
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+    border: none;
+    background: #000;
+}
+
+#vizCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: 2;
+    pointer-events: none;
+}
+
+#localVideo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #000;
+    z-index: 1;
+    display: none;
+}
+
+#youtubeFrame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    z-index: 3;
+    display: none;
+}
+
+.stage-badge {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    z-index: 4;
+    padding: 4px 10px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--cyan);
+    background: rgba(8, 0, 20, 0.8);
+    border: 1px solid #00f7ff66;
+    border-radius: 999px;
+    max-width: calc(100% - 76px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.stage-fs-btn {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    z-index: 5;
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    color: var(--cyan);
+    background: rgba(8, 0, 20, 0.82);
+    border: 1px solid var(--cyan);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.stage-fs-btn:hover {
+    background: var(--cyan);
+    color: #080014;
+    box-shadow: 0 0 12px var(--cyan);
+}
+
+/* Transport Controls */
+.transport-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.seek-wrap {
+    flex: 1 1 180px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: #c9c9d8;
+}
+
+.seek-wrap input[type="range"],
+.custom-controls input[type="range"] {
+    accent-color: var(--cyan);
+    cursor: pointer;
+}
+
+.seek-wrap input[type="range"] {
+    width: 100%;
+}
+
+.vol-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--cyan);
+}
+
+.vol-wrap input[type="range"] {
+    width: 75px;
+    accent-color: var(--pink);
+}
+
+/* Visualizer Customizer & EQ Presets */
+.panel-section {
+    background: rgba(16, 8, 38, 0.72);
+    border: 1px solid #00f7ff44;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 12px;
+}
+
+.panel-title {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--cyan);
+    margin-bottom: 8px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.eq-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.eq-presets .btn-outline {
+    padding: 6px 14px;
+    font-size: 11px;
+    min-width: 68px;
+}
+
+.custom-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    align-items: center;
+    font-size: 11px;
+    color: #d6d6e6;
+}
+
+.custom-controls label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.custom-controls select {
+    background: #0b0420;
+    color: white;
+    border: 1px solid var(--cyan);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 11px;
+    outline: none;
+}
+
+.custom-controls input[type="color"] {
+    width: 28px;
+    height: 22px;
+    border: 1px solid #ffffff44;
+    border-radius: 4px;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+}
+
+/* YouTube URL Loader */
+.yt-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.yt-input {
+    flex: 1 1 220px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--purple);
+    background: #090218;
+    color: white;
+    font-size: 12px;
+    outline: none;
+}
+
+.yt-input:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 10px #00f7ff44;
+}
+
+.yt-hint {
+    margin-top: 6px;
+    font-size: 10px;
+    color: #a9a9c2;
+}
+
+/* Upload & Playlist */
+.upload-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.drop-zone {
+    border: 1px dashed #00f7ff66;
+    border-radius: 10px;
+    padding: 8px;
+    max-height: 150px;
+    overflow-y: auto;
+    background: rgba(5, 0, 15, 0.55);
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.drop-zone.dragover {
+    border-color: var(--pink);
+    background: rgba(255, 0, 212, 0.12);
+}
+
+.playlist-empty {
+    text-align: center;
+    font-size: 11px;
+    color: #9e9eb8;
+    padding: 14px 8px;
+}
+
+.track-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 10px;
+    margin-bottom: 6px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid transparent;
+    font-size: 12px;
+    transition: 0.2s;
+}
+
+.track-item:last-child {
+    margin-bottom: 0;
+}
+
+.track-item.active {
+    border-color: var(--cyan);
+    background: rgba(0, 247, 255, 0.12);
+    box-shadow: 0 0 10px #00f7ff33;
+}
+
+.track-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex: 1;
+    cursor: pointer;
+}
+
+.track-badge {
+    font-size: 9px;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--purple), var(--pink));
+    color: white;
+    flex-shrink: 0;
+}
+
+.track-name {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #eef;
+}
+
+.track-remove {
+    background: transparent;
+    border: 1px solid #ff00d488;
+    color: #ff6be6;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 13px;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.track-remove:hover {
+    background: var(--pink);
+    color: #080014;
 }
 
 .footer {
@@ -235,6 +745,10 @@ h2 {
         top: 10px;
         right: 10px;
         padding: 8px 11px;
+    }
+
+    .media-stage {
+        height: 190px;
     }
 }
 
@@ -313,22 +827,175 @@ h2 {
 
         <h2>CONNECT WITH ME</h2>
 
-        <!-- CHANGE YOUR DISCORD LINK -->
-        <a
-            class="discord"
-            href="https://discord.com/users/1425703347327078431"
-            target="_blank"
-            rel="noopener noreferrer"
-        >
-            DISCORD
-        </a>
+        <div class="button-group">
+            <!-- CHANGE YOUR DISCORD LINK -->
+            <a
+                class="discord"
+                href="https://discord.com/users/1425703347327078431"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                DISCORD
+            </a>
+
+            <!-- NEW BUTTON THAT OPENS THE BOX -->
+            <button type="button" class="discord" id="openBoxBtn">
+                MORE INFO
+            </button>
+        </div>
 
         <div class="footer">
-            © 2026 KING | ALL RIGHTS RESERVED 
+            © 2026 KING | ALL RIGHTS RESERVED
         </div>
 
     </div>
 
+</div>
+
+<!-- NEW POPUP BOX (MODAL) -->
+<div class="modal-overlay" id="infoModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button type="button" class="modal-close" id="closeBoxBtn" aria-label="Close">×</button>
+        <h3 id="modalTitle">MORE INFO</h3>
+        <div class="line"></div>
+        <!-- CHANGE YOUR BOX CONTENT HERE -->
+        <p>
+            Thanks for visiting my profile!
+            You can put your extra links, game IDs,
+            social media, or a custom message right here.
+        </p>
+        <div class="button-group">
+            <button type="button" class="btn-neon" id="openPlayerBtn">
+                ♫ KING VISUALIZER STUDIO
+            </button>
+            <button type="button" class="discord" id="closeBoxBtn2">CLOSE</button>
+        </div>
+    </div>
+</div>
+
+<!-- CUSTOMIZED VISUALIZER / MEDIA / YOUTUBE MODAL -->
+<div class="modal-overlay" id="playerModal" aria-hidden="true">
+    <div class="modal-box player-modal-box" role="dialog" aria-modal="true" aria-labelledby="playerModalTitle">
+        <button type="button" class="modal-close" id="closePlayerBtn" aria-label="Close Player">×</button>
+        <h3 id="playerModalTitle">KING VISUALIZER &amp; MEDIA STUDIO</h3>
+        <div class="line"></div>
+
+        <!-- Hidden Audio Element for Local MP3 Playback -->
+        <audio id="localAudio" crossorigin="anonymous"></audio>
+
+        <!-- Visual Stage -->
+        <div class="media-stage" id="mediaStage">
+            <div class="stage-badge" id="stageBadge">READY — Upload MP3/MP4 or Paste a YouTube Link</div>
+            <button type="button" class="stage-fs-btn" id="fullscreenBtn" title="Toggle Fullscreen">⛶ FULL</button>
+            <video id="localVideo" playsinline></video>
+            <canvas id="vizCanvas"></canvas>
+            <iframe
+                id="youtubeFrame"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+                allowfullscreen
+                title="YouTube Video Player"
+            ></iframe>
+        </div>
+
+        <!-- Playback Transport -->
+        <div class="transport-row">
+            <button type="button" class="btn-outline" id="prevTrackBtn" title="Previous">⏮</button>
+            <button type="button" class="btn-outline" id="playPauseBtn" title="Play / Pause">▶ PLAY</button>
+            <button type="button" class="btn-outline" id="nextTrackBtn" title="Next">⏭</button>
+            <div class="seek-wrap">
+                <span id="curTime">0:00</span>
+                <input type="range" id="seekBar" min="0" max="100" value="0" step="0.1">
+                <span id="durTime">0:00</span>
+            </div>
+            <div class="vol-wrap">
+                <span>VOL</span>
+                <input type="range" id="volumeBar" min="0" max="1" value="0.8" step="0.01">
+            </div>
+            <button type="button" class="btn-outline" id="fullscreenTransportBtn" title="Fullscreen Video">⛶ FULL VIDEO</button>
+        </div>
+
+        <!-- Visualizer Customizer & EQ Presets -->
+        <div class="panel-section">
+            <div class="panel-title">
+                <span>SOUND EQ PRESET: <span id="eqStatus" style="color:#fff;">NORMAL</span></span>
+                <label style="font-weight:normal; letter-spacing:0; cursor:pointer;">
+                    <input type="checkbox" id="vizOverlayToggle" checked> Show over MP4
+                </label>
+            </div>
+            <div class="eq-presets" id="eqPresets">
+                <button type="button" class="btn-outline active" data-preset="normal">NORMAL</button>
+                <button type="button" class="btn-outline" data-preset="pop">POP</button>
+                <button type="button" class="btn-outline" data-preset="jazz">JAZZ</button>
+                <button type="button" class="btn-outline" data-preset="disco">DISCO</button>
+                <button type="button" class="btn-outline" data-preset="bass">BASS</button>
+            </div>
+            <div class="custom-controls">
+                <label>
+                    Style
+                    <select id="vizStyle">
+                        <option value="bars">Neon Bars</option>
+                        <option value="mirror">Mirror Bars</option>
+                        <option value="wave">Waveform</option>
+                        <option value="circle">Circular Pulse</option>
+                    </select>
+                </label>
+                <label>
+                    Color 1
+                    <input type="color" id="vizColor1" value="#00f7ff">
+                </label>
+                <label>
+                    Color 2
+                    <input type="color" id="vizColor2" value="#ff00d4">
+                </label>
+                <label>
+                    Sensitivity
+                    <input type="range" id="vizSensitivity" min="0.5" max="2.5" value="1.2" step="0.1" style="width:70px;">
+                </label>
+            </div>
+        </div>
+
+        <!-- YouTube Link Loader -->
+        <div class="panel-section">
+            <div class="panel-title">
+                <span>PLAY FROM YOUTUBE</span>
+                <button type="button" class="btn-outline btn-danger" id="clearYtBtn" style="padding:4px 10px;">CLEAR YT</button>
+            </div>
+            <div class="yt-row">
+                <input
+                    type="text"
+                    id="ytUrlInput"
+                    class="yt-input"
+                    placeholder="Paste YouTube link (watch?v=..., youtu.be/..., shorts/...)"
+                >
+                <button type="button" class="btn-neon" id="loadYtBtn" style="padding:8px 16px;">PLAY LINK</button>
+            </div>
+            <div class="yt-hint">Supports standard YouTube, Shorts, youtu.be, and embed links.</div>
+        </div>
+
+        <!-- Upload & Playlist -->
+        <div class="panel-section" style="margin-bottom:0;">
+            <div class="panel-title">
+                <span>MP3 / MP4 PLAYLIST (<span id="trackCount">0</span>)</span>
+                <div class="upload-actions" style="margin-bottom:0;">
+                    <input
+                        type="file"
+                        id="fileUpload"
+                        accept=".mp3,.mp4,audio/mpeg,audio/*,video/mp4,video/*"
+                        multiple
+                        hidden
+                    >
+                    <button type="button" class="btn-outline" id="uploadBtn">+ UPLOAD MP3 / MP4</button>
+                    <button type="button" class="btn-outline btn-danger" id="clearAllBtn">CLEAR ALL</button>
+                </div>
+            </div>
+            <div class="drop-zone" id="dropZone">
+                <div class="playlist-empty" id="playlistEmpty">
+                    Click <strong>+ UPLOAD MP3 / MP4</strong> or drag &amp; drop multiple audio/video files here.
+                </div>
+                <div id="playlistContainer"></div>
+            </div>
+        </div>
+    </div>
 </div>
 
 <script>
@@ -374,6 +1041,676 @@ musicBtn.addEventListener("click", async () => {
         musicText.textContent = "MUSIC OFF";
     }
 });
+
+// More Info modal toggle
+const openBoxBtn = document.getElementById("openBoxBtn");
+const closeBoxBtn = document.getElementById("closeBoxBtn");
+const closeBoxBtn2 = document.getElementById("closeBoxBtn2");
+const infoModal = document.getElementById("infoModal");
+
+function openModal() {
+    infoModal.classList.add("active");
+    infoModal.setAttribute("aria-hidden", "false");
+}
+
+function closeModal() {
+    infoModal.classList.remove("active");
+    infoModal.setAttribute("aria-hidden", "true");
+}
+
+openBoxBtn.addEventListener("click", openModal);
+closeBoxBtn.addEventListener("click", closeModal);
+closeBoxBtn2.addEventListener("click", closeModal);
+
+// Close when clicking outside the box
+infoModal.addEventListener("click", (event) => {
+    if (event.target === infoModal) {
+        closeModal();
+    }
+});
+
+// ===== Visualizer & Media Studio Logic =====
+const openPlayerBtn = document.getElementById("openPlayerBtn");
+const closePlayerBtn = document.getElementById("closePlayerBtn");
+const playerModal = document.getElementById("playerModal");
+
+const mediaStage = document.getElementById("mediaStage");
+const fullscreenBtn = document.getElementById("fullscreenBtn");
+const fullscreenTransportBtn = document.getElementById("fullscreenTransportBtn");
+
+const localAudio = document.getElementById("localAudio");
+const localVideo = document.getElementById("localVideo");
+const youtubeFrame = document.getElementById("youtubeFrame");
+const vizCanvas = document.getElementById("vizCanvas");
+const ctx = vizCanvas.getContext("2d");
+const stageBadge = document.getElementById("stageBadge");
+
+const prevTrackBtn = document.getElementById("prevTrackBtn");
+const playPauseBtn = document.getElementById("playPauseBtn");
+const nextTrackBtn = document.getElementById("nextTrackBtn");
+const seekBar = document.getElementById("seekBar");
+const curTimeEl = document.getElementById("curTime");
+const durTimeEl = document.getElementById("durTime");
+const volumeBar = document.getElementById("volumeBar");
+
+const eqPresetsContainer = document.getElementById("eqPresets");
+const eqStatusEl = document.getElementById("eqStatus");
+const vizStyleEl = document.getElementById("vizStyle");
+const vizColor1El = document.getElementById("vizColor1");
+const vizColor2El = document.getElementById("vizColor2");
+const vizSensitivityEl = document.getElementById("vizSensitivity");
+const vizOverlayToggle = document.getElementById("vizOverlayToggle");
+
+const ytUrlInput = document.getElementById("ytUrlInput");
+const loadYtBtn = document.getElementById("loadYtBtn");
+const clearYtBtn = document.getElementById("clearYtBtn");
+
+const fileUpload = document.getElementById("fileUpload");
+const uploadBtn = document.getElementById("uploadBtn");
+const clearAllBtn = document.getElementById("clearAllBtn");
+const dropZone = document.getElementById("dropZone");
+const playlistEmpty = document.getElementById("playlistEmpty");
+const playlistContainer = document.getElementById("playlistContainer");
+const trackCountEl = document.getElementById("trackCount");
+
+let tracks = []; // { id, name, type: 'MP3'|'MP4', url, isVideo }
+let currentTrackIndex = -1;
+let activeMode = "idle"; // 'idle' | 'local-audio' | 'local-video' | 'youtube'
+let nextTrackId = 1;
+
+// 5-band Equalizer presets (gains in dB at [60Hz, 230Hz, 910Hz, 3.6kHz, 14kHz])
+const EQ_FREQUENCIES = [60, 230, 910, 3600, 14000];
+const EQ_PRESETS = {
+    normal: { label: "NORMAL", gains: [0, 0, 0, 0, 0] },
+    pop:    { label: "POP",    gains: [-1, 3, 5, 3, -1] },
+    jazz:   { label: "JAZZ",   gains: [4, 2, -2, 2, 4] },
+    disco:  { label: "DISCO",  gains: [6, 3, -1, 4, 6] },
+    bass:   { label: "BASS",   gains: [10, 7, 1, 0, -1] }
+};
+let activePreset = "normal";
+
+// Web Audio API setup
+let audioCtx = null;
+let analyser = null;
+let eqFilters = [];
+let audioSource = null;
+let videoSource = null;
+let freqData = null;
+let timeData = null;
+
+function applyEqPreset(presetKey) {
+    const preset = EQ_PRESETS[presetKey] || EQ_PRESETS.normal;
+    activePreset = presetKey in EQ_PRESETS ? presetKey : "normal";
+    eqStatusEl.textContent = preset.label;
+
+    eqPresetsContainer.querySelectorAll("button[data-preset]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.preset === activePreset);
+    });
+
+    if (eqFilters.length === EQ_FREQUENCIES.length && audioCtx) {
+        const now = audioCtx.currentTime;
+        eqFilters.forEach((filter, idx) => {
+            filter.gain.setTargetAtTime(preset.gains[idx], now, 0.05);
+        });
+    }
+}
+
+eqPresetsContainer.querySelectorAll("button[data-preset]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+        applyEqPreset(btn.dataset.preset);
+    });
+});
+
+function ensureAudioContext() {
+    if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        audioCtx = new AudioContextClass();
+
+        // Build 5-band EQ chain
+        eqFilters = EQ_FREQUENCIES.map((freq, idx) => {
+            const filter = audioCtx.createBiquadFilter();
+            if (idx === 0) filter.type = "lowshelf";
+            else if (idx === EQ_FREQUENCIES.length - 1) filter.type = "highshelf";
+            else filter.type = "peaking";
+            filter.frequency.value = freq;
+            filter.Q.value = 1.0;
+            filter.gain.value = (EQ_PRESETS[activePreset] || EQ_PRESETS.normal).gains[idx];
+            return filter;
+        });
+
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 256;
+        analyser.smoothingTimeConstant = 0.82;
+        freqData = new Uint8Array(analyser.frequencyBinCount);
+        timeData = new Uint8Array(analyser.frequencyBinCount);
+
+        for (let i = 0; i < eqFilters.length - 1; i++) {
+            eqFilters[i].connect(eqFilters[i + 1]);
+        }
+        eqFilters[eqFilters.length - 1].connect(analyser);
+        analyser.connect(audioCtx.destination);
+    }
+    if (audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+    }
+    if (!audioSource && audioCtx) {
+        audioSource = audioCtx.createMediaElementSource(localAudio);
+        audioSource.connect(eqFilters[0]);
+    }
+    if (!videoSource && audioCtx) {
+        videoSource = audioCtx.createMediaElementSource(localVideo);
+        videoSource.connect(eqFilters[0]);
+    }
+}
+
+// Fullscreen toggle for the video/visualizer stage
+function isFullscreen() {
+    return !!(document.fullscreenElement || document.webkitFullscreenElement);
+}
+
+function updateFullscreenButtons() {
+    const fs = isFullscreen();
+    fullscreenBtn.textContent = fs ? "✕ EXIT" : "⛶ FULL";
+    fullscreenTransportBtn.textContent = fs ? "✕ EXIT FULL" : "⛶ FULL VIDEO";
+    resizeCanvas();
+}
+
+async function toggleFullscreen() {
+    try {
+        if (isFullscreen()) {
+            if (document.exitFullscreen) await document.exitFullscreen();
+            else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+        } else {
+            if (mediaStage.requestFullscreen) await mediaStage.requestFullscreen();
+            else if (mediaStage.webkitRequestFullscreen) mediaStage.webkitRequestFullscreen();
+            else if (localVideo.webkitEnterFullscreen && activeMode === "local-video") {
+                localVideo.webkitEnterFullscreen();
+            }
+        }
+    } catch (err) {
+        // Fallback for browsers blocking stage fullscreen
+    }
+}
+
+fullscreenBtn.addEventListener("click", toggleFullscreen);
+fullscreenTransportBtn.addEventListener("click", toggleFullscreen);
+localVideo.addEventListener("dblclick", toggleFullscreen);
+document.addEventListener("fullscreenchange", updateFullscreenButtons);
+document.addEventListener("webkitfullscreenchange", updateFullscreenButtons);
+
+function getActiveMediaEl() {
+    if (activeMode === "local-video") return localVideo;
+    return localAudio;
+}
+
+function resizeCanvas() {
+    const rect = vizCanvas.parentElement.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    vizCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
+    vizCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+function formatTime(sec) {
+    if (!Number.isFinite(sec) || sec < 0) return "0:00";
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m}:${s < 10 ? "0" : ""}${s}`;
+}
+
+function openPlayerModal() {
+    closeModal();
+    playerModal.classList.add("active");
+    playerModal.setAttribute("aria-hidden", "false");
+    resizeCanvas();
+}
+
+function closePlayerModal() {
+    if (isFullscreen()) {
+        toggleFullscreen();
+    }
+    playerModal.classList.remove("active");
+    playerModal.setAttribute("aria-hidden", "true");
+}
+
+openPlayerBtn.addEventListener("click", openPlayerModal);
+closePlayerBtn.addEventListener("click", closePlayerModal);
+
+playerModal.addEventListener("click", (event) => {
+    if (event.target === playerModal) {
+        closePlayerModal();
+    }
+});
+
+window.addEventListener("resize", () => {
+    if (playerModal.classList.contains("active")) {
+        resizeCanvas();
+    }
+});
+
+// Close active modal when pressing Escape
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+        if (isFullscreen()) return;
+        if (playerModal.classList.contains("active")) {
+            closePlayerModal();
+        } else if (infoModal.classList.contains("active")) {
+            closeModal();
+        }
+    }
+});
+
+// Volume control
+localAudio.volume = parseFloat(volumeBar.value);
+localVideo.volume = parseFloat(volumeBar.value);
+volumeBar.addEventListener("input", () => {
+    const vol = parseFloat(volumeBar.value);
+    localAudio.volume = vol;
+    localVideo.volume = vol;
+});
+
+function stopLocalPlayback() {
+    localAudio.pause();
+    localVideo.pause();
+    localVideo.style.display = "none";
+}
+
+function clearYouTube() {
+    youtubeFrame.src = "";
+    youtubeFrame.style.display = "none";
+    if (activeMode === "youtube") {
+        activeMode = "idle";
+        stageBadge.textContent = "READY — Upload MP3/MP4 or Paste a YouTube Link";
+    }
+}
+
+clearYtBtn.addEventListener("click", () => {
+    ytUrlInput.value = "";
+    clearYouTube();
+});
+
+function extractYouTubeId(url) {
+    if (!url) return null;
+    const trimmed = url.trim();
+    const patterns = [
+        /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{11})/,
+        /[?&]v=([A-Za-z0-9_-]{11})/
+    ];
+    for (const pattern of patterns) {
+        const match = trimmed.match(pattern);
+        if (match && match[1]) return match[1];
+    }
+    if (/^[A-Za-z0-9_-]{11}$/.test(trimmed)) return trimmed;
+    return null;
+}
+
+loadYtBtn.addEventListener("click", () => {
+    const videoId = extractYouTubeId(ytUrlInput.value);
+    if (!videoId) {
+        stageBadge.textContent = "INVALID YOUTUBE LINK — Check URL and try again";
+        return;
+    }
+    stopLocalPlayback();
+    if (!music.paused) {
+        music.pause();
+        musicText.textContent = "MUSIC OFF";
+    }
+    activeMode = "youtube";
+    currentTrackIndex = -1;
+    renderPlaylist();
+    youtubeFrame.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&fs=1`;
+    youtubeFrame.style.display = "block";
+    stageBadge.textContent = `YOUTUBE: ${videoId}`;
+    playPauseBtn.textContent = "▶ PLAY";
+});
+
+ytUrlInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+        loadYtBtn.click();
+    }
+});
+
+// File upload & drag-drop
+uploadBtn.addEventListener("click", () => fileUpload.click());
+
+function addFiles(fileList) {
+    const accepted = Array.from(fileList).filter((file) => {
+        const lower = file.name.toLowerCase();
+        return (
+            file.type.startsWith("audio/") ||
+            file.type.startsWith("video/") ||
+            lower.endsWith(".mp3") ||
+            lower.endsWith(".mp4")
+        );
+    });
+    if (!accepted.length) return;
+
+    const firstNewIndex = tracks.length;
+    accepted.forEach((file) => {
+        const lower = file.name.toLowerCase();
+        const isVideo = file.type.startsWith("video/") || lower.endsWith(".mp4");
+        tracks.push({
+            id: nextTrackId++,
+            name: file.name,
+            type: isVideo ? "MP4" : "MP3",
+            url: URL.createObjectURL(file),
+            isVideo
+        });
+    });
+
+    renderPlaylist();
+    if (currentTrackIndex === -1 && activeMode !== "youtube") {
+        playTrack(firstNewIndex);
+    }
+}
+
+fileUpload.addEventListener("change", (event) => {
+    addFiles(event.target.files);
+    fileUpload.value = "";
+});
+
+dropZone.addEventListener("dragover", (event) => {
+    event.preventDefault();
+    dropZone.classList.add("dragover");
+});
+
+dropZone.addEventListener("dragleave", () => {
+    dropZone.classList.remove("dragover");
+});
+
+dropZone.addEventListener("drop", (event) => {
+    event.preventDefault();
+    dropZone.classList.remove("dragover");
+    addFiles(event.dataTransfer.files);
+});
+
+function renderPlaylist() {
+    trackCountEl.textContent = tracks.length;
+    playlistContainer.innerHTML = "";
+    playlistEmpty.style.display = tracks.length ? "none" : "block";
+
+    tracks.forEach((track, idx) => {
+        const item = document.createElement("div");
+        item.className = "track-item" + (idx === currentTrackIndex ? " active" : "");
+
+        const info = document.createElement("div");
+        info.className = "track-info";
+        info.innerHTML = `<span class="track-badge">${track.type}</span>`;
+
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "track-name";
+        nameSpan.textContent = track.name;
+        nameSpan.title = track.name;
+        info.appendChild(nameSpan);
+
+        info.addEventListener("click", () => playTrack(idx));
+
+        const removeBtn = document.createElement("button");
+        removeBtn.type = "button";
+        removeBtn.className = "track-remove";
+        removeBtn.textContent = "×";
+        removeBtn.title = "Remove track";
+        removeBtn.addEventListener("click", (event) => {
+            event.stopPropagation();
+            removeTrack(idx);
+        });
+
+        item.appendChild(info);
+        item.appendChild(removeBtn);
+        playlistContainer.appendChild(item);
+    });
+}
+
+function playTrack(idx) {
+    if (idx < 0 || idx >= tracks.length) return;
+    ensureAudioContext();
+    clearYouTube();
+    stopLocalPlayback();
+
+    if (!music.paused) {
+        music.pause();
+        musicText.textContent = "MUSIC OFF";
+    }
+
+    currentTrackIndex = idx;
+    const track = tracks[idx];
+    activeMode = track.isVideo ? "local-video" : "local-audio";
+    stageBadge.textContent = `${track.type}: ${track.name}`;
+
+    if (track.isVideo) {
+        localVideo.src = track.url;
+        localVideo.style.display = "block";
+        localVideo.play().then(() => {
+            playPauseBtn.textContent = "⏸ PAUSE";
+        }).catch(() => {
+            playPauseBtn.textContent = "▶ PLAY";
+        });
+    } else {
+        localAudio.src = track.url;
+        localAudio.play().then(() => {
+            playPauseBtn.textContent = "⏸ PAUSE";
+        }).catch(() => {
+            playPauseBtn.textContent = "▶ PLAY";
+        });
+    }
+    renderPlaylist();
+}
+
+function removeTrack(idx) {
+    const removed = tracks[idx];
+    if (!removed) return;
+    URL.revokeObjectURL(removed.url);
+    tracks.splice(idx, 1);
+
+    if (tracks.length === 0) {
+        currentTrackIndex = -1;
+        stopLocalPlayback();
+        localAudio.src = "";
+        localVideo.src = "";
+        if (activeMode !== "youtube") {
+            activeMode = "idle";
+            stageBadge.textContent = "READY — Upload MP3/MP4 or Paste a YouTube Link";
+        }
+        playPauseBtn.textContent = "▶ PLAY";
+        seekBar.value = 0;
+        curTimeEl.textContent = "0:00";
+        durTimeEl.textContent = "0:00";
+    } else if (idx === currentTrackIndex) {
+        const nextIdx = Math.min(idx, tracks.length - 1);
+        playTrack(nextIdx);
+    } else if (idx < currentTrackIndex) {
+        currentTrackIndex -= 1;
+    }
+    renderPlaylist();
+}
+
+clearAllBtn.addEventListener("click", () => {
+    tracks.forEach((t) => URL.revokeObjectURL(t.url));
+    tracks = [];
+    currentTrackIndex = -1;
+    stopLocalPlayback();
+    localAudio.src = "";
+    localVideo.src = "";
+    clearYouTube();
+    activeMode = "idle";
+    stageBadge.textContent = "READY — Upload MP3/MP4 or Paste a YouTube Link";
+    playPauseBtn.textContent = "▶ PLAY";
+    seekBar.value = 0;
+    curTimeEl.textContent = "0:00";
+    durTimeEl.textContent = "0:00";
+    renderPlaylist();
+});
+
+playPauseBtn.addEventListener("click", () => {
+    if (activeMode === "youtube") return;
+    if (currentTrackIndex === -1) {
+        if (tracks.length > 0) {
+            playTrack(0);
+        } else {
+            stageBadge.textContent = "UPLOAD MP3/MP4 OR PASTE A YOUTUBE LINK";
+        }
+        return;
+    }
+    ensureAudioContext();
+    const el = getActiveMediaEl();
+    if (el.paused) {
+        el.play().then(() => {
+            playPauseBtn.textContent = "⏸ PAUSE";
+        }).catch(() => {});
+    } else {
+        el.pause();
+        playPauseBtn.textContent = "▶ PLAY";
+    }
+});
+
+prevTrackBtn.addEventListener("click", () => {
+    if (!tracks.length) return;
+    const prevIdx = currentTrackIndex <= 0 ? tracks.length - 1 : currentTrackIndex - 1;
+    playTrack(prevIdx);
+});
+
+nextTrackBtn.addEventListener("click", () => {
+    if (!tracks.length) return;
+    const nextIdx = currentTrackIndex >= tracks.length - 1 ? 0 : currentTrackIndex + 1;
+    playTrack(nextIdx);
+});
+
+// Sync seek bar & auto-next
+[localAudio, localVideo].forEach((mediaEl) => {
+    mediaEl.addEventListener("timeupdate", () => {
+        if (mediaEl !== getActiveMediaEl()) return;
+        const dur = mediaEl.duration || 0;
+        const cur = mediaEl.currentTime || 0;
+        if (dur > 0) {
+            seekBar.value = (cur / dur) * 100;
+        }
+        curTimeEl.textContent = formatTime(cur);
+        durTimeEl.textContent = formatTime(dur);
+    });
+    mediaEl.addEventListener("ended", () => {
+        if (tracks.length > 1) {
+            const nextIdx = (currentTrackIndex + 1) % tracks.length;
+            playTrack(nextIdx);
+        } else {
+            playPauseBtn.textContent = "▶ PLAY";
+        }
+    });
+});
+
+seekBar.addEventListener("input", () => {
+    if (activeMode === "youtube" || activeMode === "idle") return;
+    const el = getActiveMediaEl();
+    if (el.duration) {
+        el.currentTime = (parseFloat(seekBar.value) / 100) * el.duration;
+    }
+});
+
+// Visualizer Render Loop
+let idlePhase = 0;
+function drawVisualizer() {
+    requestAnimationFrame(drawVisualizer);
+    if (!playerModal.classList.contains("active")) return;
+
+    const w = vizCanvas.clientWidth;
+    const h = vizCanvas.clientHeight;
+    if (!w || !h) return;
+
+    ctx.clearRect(0, 0, w, h);
+
+    if (activeMode === "youtube") return;
+    if (activeMode === "local-video" && !vizOverlayToggle.checked) return;
+
+    const color1 = vizColor1El.value;
+    const color2 = vizColor2El.value;
+    const sensitivity = parseFloat(vizSensitivityEl.value);
+    const style = vizStyleEl.value;
+
+    const isPlaying =
+        (activeMode === "local-audio" && !localAudio.paused) ||
+        (activeMode === "local-video" && !localVideo.paused);
+
+    let bufferLength = 64;
+    if (analyser && isPlaying) {
+        bufferLength = analyser.frequencyBinCount;
+        analyser.getByteFrequencyData(freqData);
+        analyser.getByteTimeDomainData(timeData);
+    } else {
+        idlePhase += 0.04;
+    }
+
+    const gradient = ctx.createLinearGradient(0, h, w, 0);
+    gradient.addColorStop(0, color1);
+    gradient.addColorStop(1, color2);
+
+    ctx.save();
+    ctx.shadowBlur = 14;
+    ctx.shadowColor = color1;
+
+    if (style === "bars" || style === "mirror") {
+        const barCount = Math.min(64, bufferLength);
+        const step = w / barCount;
+        const barWidth = Math.max(2, step - 3);
+        ctx.fillStyle = gradient;
+
+        for (let i = 0; i < barCount; i++) {
+            const val = (analyser && isPlaying)
+                ? (freqData[i] / 255)
+                : (0.14 + 0.1 * Math.sin(idlePhase + i * 0.25) + 0.06 * Math.cos(idlePhase * 0.7 - i * 0.15));
+            const barHeight = Math.min(h * 0.85, Math.max(4, val * h * 0.75 * sensitivity));
+            const x = i * step + 1.5;
+
+            if (style === "bars") {
+                ctx.fillRect(x, h - barHeight, barWidth, barHeight);
+            } else {
+                const centerY = h / 2;
+                ctx.fillRect(x, centerY - barHeight / 2, barWidth, barHeight);
+            }
+        }
+    } else if (style === "wave") {
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = gradient;
+        ctx.beginPath();
+        const slice = w / (bufferLength - 1);
+        for (let i = 0; i < bufferLength; i++) {
+            const x = i * slice;
+            const v = (analyser && isPlaying)
+                ? ((timeData[i] - 128) / 128) * sensitivity
+                : Math.sin(idlePhase * 1.4 + i * 0.18) * 0.15;
+            const y = h / 2 + v * (h * 0.38);
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+    } else if (style === "circle") {
+        const cx = w / 2;
+        const cy = h / 2;
+        const baseRadius = Math.min(w, h) * 0.22;
+        const spokes = 48;
+        ctx.strokeStyle = gradient;
+        ctx.lineWidth = 3;
+
+        for (let i = 0; i < spokes; i++) {
+            const angle = (i / spokes) * Math.PI * 2;
+            const val = (analyser && isPlaying)
+                ? (freqData[i % bufferLength] / 255)
+                : (0.2 + 0.12 * Math.sin(idlePhase + i * 0.3));
+            const len = Math.max(6, val * baseRadius * 1.2 * sensitivity);
+            const x1 = cx + Math.cos(angle) * baseRadius;
+            const y1 = cy + Math.sin(angle) * baseRadius;
+            const x2 = cx + Math.cos(angle) * (baseRadius + len);
+            const y2 = cy + Math.sin(angle) * (baseRadius + len);
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x2, y2);
+            ctx.stroke();
+        }
+    }
+
+    ctx.restore();
+}
+
+drawVisualizer();
 </script>
 
 </body>
