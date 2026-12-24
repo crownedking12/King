@@ -262,16 +262,6 @@ h2 {
     box-shadow: 0 0 12px #ff00d466;
 }
 
-.btn-sc {
-    background: linear-gradient(90deg, #ff5500, #ff8800);
-    color: white;
-    box-shadow: 0 0 12px #ff550088;
-}
-
-.btn-sc:hover {
-    box-shadow: 0 0 22px #ff5500cc;
-}
-
 /* Popup modal box */
 .modal-overlay {
     position: fixed;
@@ -357,7 +347,7 @@ h2 {
 }
 
 .player-modal-box {
-    width: 800px;
+    width: 780px;
     max-width: 100%;
     max-height: 92vh;
     overflow-y: auto;
@@ -379,7 +369,7 @@ h2 {
 .media-stage {
     position: relative;
     width: 100%;
-    height: 250px;
+    height: 240px;
     border-radius: 14px;
     overflow: hidden;
     background: radial-gradient(circle at center, #12002b, #05000f);
@@ -418,15 +408,7 @@ h2 {
     display: none;
 }
 
-#localVideo::cue {
-    background: rgba(8, 0, 20, 0.85);
-    color: #00f7ff;
-    font-size: 15px;
-    text-shadow: 0 1px 4px #000;
-}
-
-#youtubeFrame,
-#soundcloudFrame {
+#youtubeFrame {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -434,6 +416,35 @@ h2 {
     border: 0;
     z-index: 3;
     display: none;
+}
+
+/* Subtitle overlay on the stage */
+.subtitle-overlay {
+    position: absolute;
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    z-index: 6;
+    max-width: 90%;
+    padding: 5px 12px;
+    border-radius: 8px;
+    background: rgba(4, 0, 14, 0.78);
+    border: 1px solid rgba(0, 247, 255, 0.35);
+    color: #ffffff;
+    font-size: 14px;
+    line-height: 1.4;
+    text-align: center;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+    white-space: pre-line;
+    pointer-events: none;
+    display: none;
+}
+
+.media-stage:fullscreen .subtitle-overlay,
+.media-stage:-webkit-full-screen .subtitle-overlay {
+    bottom: 34px;
+    font-size: 20px;
+    padding: 8px 18px;
 }
 
 .stage-badge {
@@ -445,39 +456,33 @@ h2 {
     font-size: 10px;
     letter-spacing: 1px;
     color: var(--cyan);
-    background: rgba(8, 0, 20, 0.82);
+    background: rgba(8, 0, 20, 0.8);
     border: 1px solid #00f7ff66;
     border-radius: 999px;
-    max-width: calc(100% - 140px);
+    max-width: calc(100% - 76px);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
-.stage-top-actions {
+.stage-fs-btn {
     position: absolute;
     top: 8px;
     right: 10px;
     z-index: 5;
-    display: flex;
-    gap: 6px;
-}
-
-.stage-fs-btn {
     padding: 5px 10px;
     font-size: 11px;
     font-weight: bold;
     letter-spacing: 0.5px;
     color: var(--cyan);
-    background: rgba(8, 0, 20, 0.84);
+    background: rgba(8, 0, 20, 0.82);
     border: 1px solid var(--cyan);
     border-radius: 8px;
     cursor: pointer;
     transition: 0.2s;
 }
 
-.stage-fs-btn:hover,
-.stage-fs-btn.active {
+.stage-fs-btn:hover {
     background: var(--cyan);
     color: #080014;
     box-shadow: 0 0 12px var(--cyan);
@@ -493,7 +498,7 @@ h2 {
 }
 
 .seek-wrap {
-    flex: 1 1 180px;
+    flex: 1 1 160px;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -594,7 +599,7 @@ h2 {
     padding: 0;
 }
 
-/* YouTube & SoundCloud URL Loader */
+/* URL Loader rows (YouTube / Online MP3) */
 .yt-row {
     display: flex;
     gap: 8px;
@@ -621,6 +626,26 @@ h2 {
     margin-top: 6px;
     font-size: 10px;
     color: #a9a9c2;
+}
+
+/* Subtitle status line */
+.sub-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 11px;
+    color: #d6d6e6;
+}
+
+.sub-file-name {
+    color: #a9a9c2;
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 260px;
 }
 
 /* Upload & Playlist */
@@ -772,7 +797,7 @@ h2 {
     }
 
     .media-stage {
-        height: 200px;
+        height: 190px;
     }
 }
 
@@ -897,35 +922,28 @@ h2 {
     </div>
 </div>
 
-<!-- CUSTOMIZED VISUALIZER / MEDIA / YOUTUBE / SOUNDCLOUD MODAL -->
+<!-- CUSTOMIZED VISUALIZER / MEDIA / YOUTUBE MODAL -->
 <div class="modal-overlay" id="playerModal" aria-hidden="true">
     <div class="modal-box player-modal-box" role="dialog" aria-modal="true" aria-labelledby="playerModalTitle">
         <button type="button" class="modal-close" id="closePlayerBtn" aria-label="Close Player">×</button>
         <h3 id="playerModalTitle">KING VISUALIZER &amp; MEDIA STUDIO</h3>
         <div class="line"></div>
 
-        <!-- Hidden Audio Element for Local MP3 Playback -->
+        <!-- Hidden Audio Element for Local/Online MP3 Playback -->
         <audio id="localAudio" crossorigin="anonymous"></audio>
 
         <!-- Visual Stage -->
         <div class="media-stage" id="mediaStage">
-            <div class="stage-badge" id="stageBadge">READY — Upload MP3/MP4, YouTube, or SoundCloud Link</div>
-            <div class="stage-top-actions">
-                <button type="button" class="stage-fs-btn" id="ccToggleStageBtn" title="Toggle Subtitles (CC)">CC OFF</button>
-                <button type="button" class="stage-fs-btn" id="fullscreenBtn" title="Toggle Fullscreen">⛶ FULL</button>
-            </div>
-            <video id="localVideo" playsinline crossorigin="anonymous"></video>
+            <div class="stage-badge" id="stageBadge">READY — Upload MP3/MP4, Online MP3, or YouTube Link</div>
+            <button type="button" class="stage-fs-btn" id="fullscreenBtn" title="Toggle Fullscreen">⛶ FULL</button>
+            <video id="localVideo" playsinline></video>
             <canvas id="vizCanvas"></canvas>
+            <div class="subtitle-overlay" id="subtitleOverlay"></div>
             <iframe
                 id="youtubeFrame"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
                 allowfullscreen
                 title="YouTube Video Player"
-            ></iframe>
-            <iframe
-                id="soundcloudFrame"
-                allow="autoplay; encrypted-media"
-                title="SoundCloud Player"
             ></iframe>
         </div>
 
@@ -943,35 +961,30 @@ h2 {
                 <span>VOL</span>
                 <input type="range" id="volumeBar" min="0" max="1" value="0.8" step="0.01">
             </div>
-            <button type="button" class="btn-outline" id="downloadMediaBtn" title="Download Current Media">⬇ DOWNLOAD</button>
+            <button type="button" class="btn-outline" id="downloadBtn" title="Download currently playing video or audio">⬇ DOWNLOAD</button>
             <button type="button" class="btn-outline" id="fullscreenTransportBtn" title="Fullscreen Video">⛶ FULL VIDEO</button>
         </div>
 
-        <!-- Subtitles / CC Controls -->
+        <!-- Subtitle Controls (for Video) -->
         <div class="panel-section">
             <div class="panel-title">
-                <span>SUBTITLES / CC: <span id="ccStatusText" style="color:#fff;">OFF</span></span>
-                <button type="button" class="btn-outline" id="ccToggleBtn" style="padding:4px 12px;">CC OFF</button>
+                <span>VIDEO SUBTITLES (.SRT / .VTT)</span>
+                <div class="upload-actions" style="margin-bottom:0;">
+                    <input
+                        type="file"
+                        id="subtitleUpload"
+                        accept=".srt,.vtt,text/vtt,application/x-subrip"
+                        hidden
+                    >
+                    <button type="button" class="btn-outline" id="uploadSubBtn">+ LOAD SUBTITLE</button>
+                    <button type="button" class="btn-outline active" id="toggleSubBtn">CC ON</button>
+                    <button type="button" class="btn-outline btn-danger" id="clearSubBtn" style="padding:4px 10px;">CLEAR SUB</button>
+                </div>
             </div>
-            <div class="custom-controls">
-                <label>
-                    Language
-                    <select id="ccLangSelect">
-                        <option value="en">English (EN)</option>
-                        <option value="ko">Korean (한국어)</option>
-                        <option value="tl">Pilipino / Filipino (TL)</option>
-                        <option value="hi">Indian / Hindi (हिन्दी)</option>
-                        <option value="es">Spanish (ES)</option>
-                        <option value="ja">Japanese (日本語)</option>
-                        <option value="zh-Hans">Chinese (中文)</option>
-                        <option value="id">Indonesian (ID)</option>
-                    </select>
-                </label>
-                <input type="file" id="subtitleUpload" accept=".vtt,.srt,text/vtt,text/plain" hidden>
-                <button type="button" class="btn-outline" id="uploadSubBtn">+ LOAD .VTT / .SRT</button>
-                <button type="button" class="btn-outline btn-danger" id="clearSubBtn" style="padding:6px 10px;">CLEAR SUBS</button>
+            <div class="sub-row">
+                <span class="sub-file-name" id="subFileName">No subtitle loaded</span>
+                <span class="yt-hint" style="margin-top:0;">Subtitles display over playing MP4 videos (including fullscreen).</span>
             </div>
-            <div class="yt-hint" id="subHint">Works with local MP4 subtitle files (.vtt / .srt auto-converted) and automatically sets YouTube CC language when toggled ON.</div>
         </div>
 
         <!-- Visualizer Customizer & EQ Presets -->
@@ -1014,6 +1027,24 @@ h2 {
             </div>
         </div>
 
+        <!-- Online MP3 Link Loader -->
+        <div class="panel-section">
+            <div class="panel-title">
+                <span>ONLINE MP3 / AUDIO STREAM</span>
+                <button type="button" class="btn-outline btn-danger" id="clearOnlineMp3Btn" style="padding:4px 10px;">CLEAR MP3</button>
+            </div>
+            <div class="yt-row">
+                <input
+                    type="text"
+                    id="onlineMp3Input"
+                    class="yt-input"
+                    placeholder="Paste direct MP3/audio URL (https://example.com/song.mp3)"
+                >
+                <button type="button" class="btn-neon" id="loadOnlineMp3Btn" style="padding:8px 16px;">PLAY MP3</button>
+            </div>
+            <div class="yt-hint">Adds and plays a direct online audio link (.mp3, .wav, .ogg, stream URL).</div>
+        </div>
+
         <!-- YouTube Link Loader -->
         <div class="panel-section">
             <div class="panel-title">
@@ -1029,25 +1060,7 @@ h2 {
                 >
                 <button type="button" class="btn-neon" id="loadYtBtn" style="padding:8px 16px;">PLAY LINK</button>
             </div>
-            <div class="yt-hint">Supports standard YouTube, Shorts, youtu.be, and embed links with CC language control.</div>
-        </div>
-
-        <!-- SoundCloud Link Loader -->
-        <div class="panel-section">
-            <div class="panel-title">
-                <span>PLAY FROM SOUNDCLOUD</span>
-                <button type="button" class="btn-outline btn-danger" id="clearScBtn" style="padding:4px 10px;">CLEAR SC</button>
-            </div>
-            <div class="yt-row">
-                <input
-                    type="text"
-                    id="scUrlInput"
-                    class="yt-input"
-                    placeholder="Paste SoundCloud link (https://soundcloud.com/artist/track)"
-                >
-                <button type="button" class="btn-neon btn-sc" id="loadScBtn" style="padding:8px 16px;">PLAY SC</button>
-            </div>
-            <div class="yt-hint">Supports SoundCloud track and playlist links via the official embedded player.</div>
+            <div class="yt-hint">Supports standard YouTube, Shorts, youtu.be, and embed links.</div>
         </div>
 
         <!-- Upload & Playlist -->
@@ -1097,6 +1110,7 @@ const music = document.getElementById("bgMusic");
 const musicBtn = document.getElementById("musicBtn");
 const musicText = document.getElementById("musicText");
 
+// Browsers may block autoplay until the visitor interacts.
 async function playMusic() {
     try {
         await music.play();
@@ -1106,8 +1120,10 @@ async function playMusic() {
     }
 }
 
+// Attempt automatic playback on page load
 window.addEventListener("load", playMusic);
 
+// Music toggle
 musicBtn.addEventListener("click", async () => {
     if (music.paused) {
         await playMusic();
@@ -1137,6 +1153,7 @@ openBoxBtn.addEventListener("click", openModal);
 closeBoxBtn.addEventListener("click", closeModal);
 closeBoxBtn2.addEventListener("click", closeModal);
 
+// Close when clicking outside the box
 infoModal.addEventListener("click", (event) => {
     if (event.target === infoModal) {
         closeModal();
@@ -1151,15 +1168,15 @@ const playerModal = document.getElementById("playerModal");
 const mediaStage = document.getElementById("mediaStage");
 const fullscreenBtn = document.getElementById("fullscreenBtn");
 const fullscreenTransportBtn = document.getElementById("fullscreenTransportBtn");
-const downloadMediaBtn = document.getElementById("downloadMediaBtn");
+const downloadBtn = document.getElementById("downloadBtn");
 
 const localAudio = document.getElementById("localAudio");
 const localVideo = document.getElementById("localVideo");
 const youtubeFrame = document.getElementById("youtubeFrame");
-const soundcloudFrame = document.getElementById("soundcloudFrame");
 const vizCanvas = document.getElementById("vizCanvas");
 const ctx = vizCanvas.getContext("2d");
 const stageBadge = document.getElementById("stageBadge");
+const subtitleOverlay = document.getElementById("subtitleOverlay");
 
 const prevTrackBtn = document.getElementById("prevTrackBtn");
 const playPauseBtn = document.getElementById("playPauseBtn");
@@ -1169,6 +1186,12 @@ const curTimeEl = document.getElementById("curTime");
 const durTimeEl = document.getElementById("durTime");
 const volumeBar = document.getElementById("volumeBar");
 
+const subtitleUpload = document.getElementById("subtitleUpload");
+const uploadSubBtn = document.getElementById("uploadSubBtn");
+const toggleSubBtn = document.getElementById("toggleSubBtn");
+const clearSubBtn = document.getElementById("clearSubBtn");
+const subFileNameEl = document.getElementById("subFileName");
+
 const eqPresetsContainer = document.getElementById("eqPresets");
 const eqStatusEl = document.getElementById("eqStatus");
 const vizStyleEl = document.getElementById("vizStyle");
@@ -1177,27 +1200,14 @@ const vizColor2El = document.getElementById("vizColor2");
 const vizSensitivityEl = document.getElementById("vizSensitivity");
 const vizOverlayToggle = document.getElementById("vizOverlayToggle");
 
-// Subtitle / CC controls
-const ccToggleBtn = document.getElementById("ccToggleBtn");
-const ccToggleStageBtn = document.getElementById("ccToggleStageBtn");
-const ccStatusText = document.getElementById("ccStatusText");
-const ccLangSelect = document.getElementById("ccLangSelect");
-const subtitleUpload = document.getElementById("subtitleUpload");
-const uploadSubBtn = document.getElementById("uploadSubBtn");
-const clearSubBtn = document.getElementById("clearSubBtn");
-const subHint = document.getElementById("subHint");
+const onlineMp3Input = document.getElementById("onlineMp3Input");
+const loadOnlineMp3Btn = document.getElementById("loadOnlineMp3Btn");
+const clearOnlineMp3Btn = document.getElementById("clearOnlineMp3Btn");
 
-// YouTube controls
 const ytUrlInput = document.getElementById("ytUrlInput");
 const loadYtBtn = document.getElementById("loadYtBtn");
 const clearYtBtn = document.getElementById("clearYtBtn");
 
-// SoundCloud controls
-const scUrlInput = document.getElementById("scUrlInput");
-const loadScBtn = document.getElementById("loadScBtn");
-const clearScBtn = document.getElementById("clearScBtn");
-
-// Playlist controls
 const fileUpload = document.getElementById("fileUpload");
 const uploadBtn = document.getElementById("uploadBtn");
 const clearAllBtn = document.getElementById("clearAllBtn");
@@ -1206,15 +1216,16 @@ const playlistEmpty = document.getElementById("playlistEmpty");
 const playlistContainer = document.getElementById("playlistContainer");
 const trackCountEl = document.getElementById("trackCount");
 
-let tracks = []; // { id, name, type: 'MP3'|'MP4', url, isVideo }
+let tracks = []; // { id, name, type: 'MP3'|'MP4'|'URL', url, isVideo, isObjectUrl }
 let currentTrackIndex = -1;
-let activeMode = "idle"; // 'idle' | 'local-audio' | 'local-video' | 'youtube' | 'soundcloud'
+let activeMode = "idle"; // 'idle' | 'local-audio' | 'local-video' | 'youtube'
 let nextTrackId = 1;
-let currentYtId = null;
-let ccEnabled = false;
-let loadedSubtitleUrls = []; // track created object URLs for cleanup
 
-// 5-band Equalizer presets
+// Subtitle state
+let subtitleCues = []; // [{ start, end, text }]
+let subtitlesEnabled = true;
+
+// 5-band Equalizer presets (gains in dB at [60Hz, 230Hz, 910Hz, 3.6kHz, 14kHz])
 const EQ_FREQUENCIES = [60, 230, 910, 3600, 14000];
 const EQ_PRESETS = {
     normal: { label: "NORMAL", gains: [0, 0, 0, 0, 0] },
@@ -1263,6 +1274,7 @@ function ensureAudioContext() {
         if (!AudioContextClass) return;
         audioCtx = new AudioContextClass();
 
+        // Build 5-band EQ chain
         eqFilters = EQ_FREQUENCIES.map((freq, idx) => {
             const filter = audioCtx.createBiquadFilter();
             if (idx === 0) filter.type = "lowshelf";
@@ -1299,131 +1311,135 @@ function ensureAudioContext() {
     }
 }
 
-// ===== Subtitles / CC Engine =====
-function srtToVtt(srtText) {
-    let vtt = "WEBVTT\n\n" + srtText
-        .replace(/\r+/g, "")
-        .replace(/(\d{2}:\d{2}:\d{2}),(\d{3})/g, "$1.$2");
-    return vtt;
+// ===== Subtitle Parsing & Display =====
+function parseTimeToSeconds(timeStr) {
+    // Supports HH:MM:SS,mmm and HH:MM:SS.mmm and MM:SS.mmm
+    const cleaned = timeStr.trim().replace(",", ".");
+    const parts = cleaned.split(":").map(Number);
+    if (parts.some(Number.isNaN)) return 0;
+    if (parts.length === 3) {
+        return parts[0] * 3600 + parts[1] * 60 + parts[2];
+    }
+    if (parts.length === 2) {
+        return parts[0] * 60 + parts[1];
+    }
+    return parts[0] || 0;
 }
 
-function updateCcUi() {
-    const langLabel = ccLangSelect.options[ccLangSelect.selectedIndex].text;
-    ccStatusText.textContent = ccEnabled ? `ON (${langLabel})` : "OFF";
-    ccToggleBtn.textContent = ccEnabled ? "CC ON" : "CC OFF";
-    ccToggleStageBtn.textContent = ccEnabled ? "CC ON" : "CC OFF";
-    ccToggleBtn.classList.toggle("active", ccEnabled);
-    ccToggleStageBtn.classList.toggle("active", ccEnabled);
-}
+function parseSubtitles(text) {
+    const normalized = text.replace(/\r\n/g, "\n").replace(/\r/g, "\n").replace(/^\uFEFF/, "");
+    const blocks = normalized.split(/\n{2,}/);
+    const cues = [];
 
-function applySubtitleTracksMode() {
-    const selectedLang = ccLangSelect.value;
-    const textTracks = localVideo.textTracks;
-    let matched = false;
-    for (let i = 0; i < textTracks.length; i++) {
-        const track = textTracks[i];
-        if (!ccEnabled) {
-            track.mode = "disabled";
-        } else if (track.language === selectedLang) {
-            track.mode = "showing";
-            matched = true;
-        } else {
-            track.mode = "disabled";
+    for (const block of blocks) {
+        const lines = block.split("\n").map((l) => l.trim()).filter(Boolean);
+        if (!lines.length) continue;
+        if (lines[0].toUpperCase() === "WEBVTT") continue;
+
+        let timeLineIdx = -1;
+        for (let i = 0; i < lines.length; i++) {
+            if (lines[i].includes("-->")) {
+                timeLineIdx = i;
+                break;
+            }
+        }
+        if (timeLineIdx === -1) continue;
+
+        const timeParts = lines[timeLineIdx].split("-->");
+        const start = parseTimeToSeconds(timeParts[0]);
+        const end = parseTimeToSeconds(timeParts[1].split(" ")[0]);
+        const cueText = lines
+            .slice(timeLineIdx + 1)
+            .join("\n")
+            .replace(/<[^>]+>/g, "")
+            .trim();
+
+        if (cueText && end > start) {
+            cues.push({ start, end, text: cueText });
         }
     }
-    if (ccEnabled && !matched && textTracks.length > 0) {
-        textTracks[textTracks.length - 1].mode = "showing";
-    }
+    return cues;
 }
 
-function buildYouTubeUrl(videoId) {
-    const ccParam = ccEnabled ? 1 : 0;
-    const langParam = encodeURIComponent(ccLangSelect.value);
-    return `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&fs=1&cc_load_policy=${ccParam}&cc_lang_pref=${langParam}`;
-}
+function updateSubtitleDisplay(currentTime) {
+    if (activeMode !== "local-video" || !subtitlesEnabled || subtitleCues.length === 0) {
+        subtitleOverlay.style.display = "none";
+        subtitleOverlay.textContent = "";
+        return;
+    }
 
-function toggleCc() {
-    ccEnabled = !ccEnabled;
-    updateCcUi();
-    applySubtitleTracksMode();
-    if (activeMode === "youtube" && currentYtId) {
-        youtubeFrame.src = buildYouTubeUrl(currentYtId);
+    const activeCue = subtitleCues.find((c) => currentTime >= c.start && currentTime <= c.end);
+    if (activeCue) {
+        subtitleOverlay.textContent = activeCue.text;
+        subtitleOverlay.style.display = "block";
+    } else {
+        subtitleOverlay.style.display = "none";
+        subtitleOverlay.textContent = "";
     }
 }
-
-ccToggleBtn.addEventListener("click", toggleCc);
-ccToggleStageBtn.addEventListener("click", toggleCc);
-
-ccLangSelect.addEventListener("change", () => {
-    updateCcUi();
-    applySubtitleTracksMode();
-    if (activeMode === "youtube" && currentYtId && ccEnabled) {
-        youtubeFrame.src = buildYouTubeUrl(currentYtId);
-    }
-});
 
 uploadSubBtn.addEventListener("click", () => subtitleUpload.click());
 
-subtitleUpload.addEventListener("change", async (event) => {
+subtitleUpload.addEventListener("change", (event) => {
     const file = event.target.files[0];
     if (!file) return;
-    try {
-        let text = await file.text();
-        if (file.name.toLowerCase().endsWith(".srt")) {
-            text = srtToVtt(text);
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+        const cues = parseSubtitles(String(e.target.result || ""));
+        subtitleCues = cues;
+        if (cues.length > 0) {
+            subtitlesEnabled = true;
+            toggleSubBtn.classList.add("active");
+            toggleSubBtn.textContent = "CC ON";
+            subFileNameEl.textContent = `Loaded: ${file.name} (${cues.length} lines)`;
+            updateSubtitleDisplay(localVideo.currentTime || 0);
+        } else {
+            subFileNameEl.textContent = `No valid subtitle cues found in ${file.name}`;
         }
-        const blob = new Blob([text], { type: "text/vtt" });
-        const url = URL.createObjectURL(blob);
-        loadedSubtitleUrls.push(url);
-
-        const langCode = ccLangSelect.value;
-        const langLabel = ccLangSelect.options[ccLangSelect.selectedIndex].text;
-
-        const trackEl = document.createElement("track");
-        trackEl.kind = "subtitles";
-        trackEl.label = `${langLabel} - ${file.name}`;
-        trackEl.srclang = langCode;
-        trackEl.src = url;
-        trackEl.default = true;
-        localVideo.appendChild(trackEl);
-
-        ccEnabled = true;
-        updateCcUi();
-        applySubtitleTracksMode();
-        subHint.textContent = `Loaded subtitle: ${file.name} (${langLabel})`;
-    } catch (err) {
-        subHint.textContent = "Could not load subtitle file.";
-    }
+    };
+    reader.readAsText(file);
     subtitleUpload.value = "";
 });
 
-clearSubBtn.addEventListener("click", () => {
-    localVideo.querySelectorAll("track").forEach((t) => t.remove());
-    loadedSubtitleUrls.forEach((u) => URL.revokeObjectURL(u));
-    loadedSubtitleUrls = [];
-    ccEnabled = false;
-    updateCcUi();
-    subHint.textContent = "Subtitles cleared. Works with local MP4 (.vtt/.srt) and YouTube CC.";
+toggleSubBtn.addEventListener("click", () => {
+    subtitlesEnabled = !subtitlesEnabled;
+    toggleSubBtn.classList.toggle("active", subtitlesEnabled);
+    toggleSubBtn.textContent = subtitlesEnabled ? "CC ON" : "CC OFF";
+    updateSubtitleDisplay(localVideo.currentTime || 0);
 });
 
-// ===== Download Current Video / Audio While Playing =====
-downloadMediaBtn.addEventListener("click", () => {
-    if ((activeMode === "local-video" || activeMode === "local-audio") && currentTrackIndex >= 0) {
-        const track = tracks[currentTrackIndex];
-        const a = document.createElement("a");
-        a.href = track.url;
-        a.download = track.name;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        stageBadge.textContent = `DOWNLOADING: ${track.name}`;
-    } else if (activeMode === "youtube" && currentYtId) {
-        stageBadge.textContent = "YouTube streams cannot be downloaded directly in-browser";
-    } else if (activeMode === "soundcloud") {
-        stageBadge.textContent = "SoundCloud streams cannot be downloaded directly in-browser";
-    } else {
-        stageBadge.textContent = "No local MP3/MP4 playing to download";
+clearSubBtn.addEventListener("click", () => {
+    subtitleCues = [];
+    subFileNameEl.textContent = "No subtitle loaded";
+    subtitleOverlay.style.display = "none";
+    subtitleOverlay.textContent = "";
+});
+
+// ===== Download Currently Playing Video / Audio =====
+downloadBtn.addEventListener("click", () => {
+    if (activeMode === "youtube") {
+        stageBadge.textContent = "YouTube embeds cannot be downloaded directly in the browser";
+        return;
     }
+    if (currentTrackIndex === -1 || !tracks[currentTrackIndex]) {
+        stageBadge.textContent = "Nothing playing — upload or play a video/MP3 first";
+        return;
+    }
+
+    const track = tracks[currentTrackIndex];
+    const link = document.createElement("a");
+    link.href = track.url;
+    link.download = track.name || (track.isVideo ? "king-video.mp4" : "king-audio.mp3");
+    if (!track.isObjectUrl) {
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+    }
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    stageBadge.textContent = `DOWNLOADING: ${track.name}`;
 });
 
 // Fullscreen toggle for the video/visualizer stage
@@ -1511,6 +1527,7 @@ window.addEventListener("resize", () => {
     }
 });
 
+// Close active modal when pressing Escape
 document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
         if (isFullscreen()) return;
@@ -1535,24 +1552,16 @@ function stopLocalPlayback() {
     localAudio.pause();
     localVideo.pause();
     localVideo.style.display = "none";
+    subtitleOverlay.style.display = "none";
+    subtitleOverlay.textContent = "";
 }
 
 function clearYouTube() {
     youtubeFrame.src = "";
     youtubeFrame.style.display = "none";
-    currentYtId = null;
     if (activeMode === "youtube") {
         activeMode = "idle";
-        stageBadge.textContent = "READY — Upload MP3/MP4, YouTube, or SoundCloud Link";
-    }
-}
-
-function clearSoundCloud() {
-    soundcloudFrame.src = "";
-    soundcloudFrame.style.display = "none";
-    if (activeMode === "soundcloud") {
-        activeMode = "idle";
-        stageBadge.textContent = "READY — Upload MP3/MP4, YouTube, or SoundCloud Link";
+        stageBadge.textContent = "READY — Upload MP3/MP4, Online MP3, or YouTube Link";
     }
 }
 
@@ -1561,9 +1570,66 @@ clearYtBtn.addEventListener("click", () => {
     clearYouTube();
 });
 
-clearScBtn.addEventListener("click", () => {
-    scUrlInput.value = "";
-    clearSoundCloud();
+// ===== Online MP3 / Audio Stream Loader =====
+function getUrlTrackName(url) {
+    try {
+        const parsed = new URL(url);
+        const lastSegment = parsed.pathname.split("/").filter(Boolean).pop();
+        return lastSegment ? decodeURIComponent(lastSegment) : parsed.hostname;
+    } catch {
+        return "Online MP3";
+    }
+}
+
+loadOnlineMp3Btn.addEventListener("click", () => {
+    const url = onlineMp3Input.value.trim();
+    if (!url || !/^https?:\/\//i.test(url)) {
+        stageBadge.textContent = "INVALID AUDIO URL — Must start with http:// or https://";
+        return;
+    }
+
+    const name = getUrlTrackName(url);
+    tracks.push({
+        id: nextTrackId++,
+        name,
+        type: "URL",
+        url,
+        isVideo: false,
+        isObjectUrl: false
+    });
+
+    const newIdx = tracks.length - 1;
+    renderPlaylist();
+    playTrack(newIdx);
+});
+
+onlineMp3Input.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+        loadOnlineMp3Btn.click();
+    }
+});
+
+clearOnlineMp3Btn.addEventListener("click", () => {
+    onlineMp3Input.value = "";
+
+    const activeTrack = currentTrackIndex >= 0 ? tracks[currentTrackIndex] : null;
+    tracks = tracks.filter((t) => t.type !== "URL");
+
+    if (activeTrack && activeTrack.type === "URL") {
+        currentTrackIndex = -1;
+        stopLocalPlayback();
+        localAudio.src = "";
+        activeMode = "idle";
+        stageBadge.textContent = "READY — Upload MP3/MP4, Online MP3, or YouTube Link";
+        playPauseBtn.textContent = "▶ PLAY";
+        seekBar.value = 0;
+        curTimeEl.textContent = "0:00";
+        durTimeEl.textContent = "0:00";
+    } else if (activeTrack) {
+        currentTrackIndex = tracks.findIndex((t) => t.id === activeTrack.id);
+    }
+
+    renderPlaylist();
 });
 
 function extractYouTubeId(url) {
@@ -1588,16 +1654,14 @@ loadYtBtn.addEventListener("click", () => {
         return;
     }
     stopLocalPlayback();
-    clearSoundCloud();
     if (!music.paused) {
         music.pause();
         musicText.textContent = "MUSIC OFF";
     }
     activeMode = "youtube";
-    currentYtId = videoId;
     currentTrackIndex = -1;
     renderPlaylist();
-    youtubeFrame.src = buildYouTubeUrl(videoId);
+    youtubeFrame.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&fs=1`;
     youtubeFrame.style.display = "block";
     stageBadge.textContent = `YOUTUBE: ${videoId}`;
     playPauseBtn.textContent = "▶ PLAY";
@@ -1606,40 +1670,6 @@ loadYtBtn.addEventListener("click", () => {
 ytUrlInput.addEventListener("keydown", (event) => {
     if (event.key === "Enter") {
         loadYtBtn.click();
-    }
-});
-
-// SoundCloud loader
-function isValidSoundCloudUrl(url) {
-    if (!url) return false;
-    return /^https?:\/\/(www\.|m\.|on\.)?soundcloud\.com\/.+/i.test(url.trim());
-}
-
-loadScBtn.addEventListener("click", () => {
-    const url = scUrlInput.value.trim();
-    if (!isValidSoundCloudUrl(url)) {
-        stageBadge.textContent = "INVALID SOUNDCLOUD LINK — Use a soundcloud.com URL";
-        return;
-    }
-    stopLocalPlayback();
-    clearYouTube();
-    if (!music.paused) {
-        music.pause();
-        musicText.textContent = "MUSIC OFF";
-    }
-    activeMode = "soundcloud";
-    currentTrackIndex = -1;
-    renderPlaylist();
-    const embedSrc = `https://w.soundcloud.com/player/?url=${encodeURIComponent(url)}&color=%2300f7ff&auto_play=true&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true`;
-    soundcloudFrame.src = embedSrc;
-    soundcloudFrame.style.display = "block";
-    stageBadge.textContent = "SOUNDCLOUD: Playing Link";
-    playPauseBtn.textContent = "▶ PLAY";
-});
-
-scUrlInput.addEventListener("keydown", (event) => {
-    if (event.key === "Enter") {
-        loadScBtn.click();
     }
 });
 
@@ -1667,12 +1697,13 @@ function addFiles(fileList) {
             name: file.name,
             type: isVideo ? "MP4" : "MP3",
             url: URL.createObjectURL(file),
-            isVideo
+            isVideo,
+            isObjectUrl: true
         });
     });
 
     renderPlaylist();
-    if (currentTrackIndex === -1 && activeMode !== "youtube" && activeMode !== "soundcloud") {
+    if (currentTrackIndex === -1 && activeMode !== "youtube") {
         playTrack(firstNewIndex);
     }
 }
@@ -1738,7 +1769,6 @@ function playTrack(idx) {
     if (idx < 0 || idx >= tracks.length) return;
     ensureAudioContext();
     clearYouTube();
-    clearSoundCloud();
     stopLocalPlayback();
 
     if (!music.paused) {
@@ -1754,7 +1784,6 @@ function playTrack(idx) {
     if (track.isVideo) {
         localVideo.src = track.url;
         localVideo.style.display = "block";
-        applySubtitleTracksMode();
         localVideo.play().then(() => {
             playPauseBtn.textContent = "⏸ PAUSE";
         }).catch(() => {
@@ -1766,6 +1795,7 @@ function playTrack(idx) {
             playPauseBtn.textContent = "⏸ PAUSE";
         }).catch(() => {
             playPauseBtn.textContent = "▶ PLAY";
+            stageBadge.textContent = `CANNOT PLAY: ${track.name} (check link or CORS)`;
         });
     }
     renderPlaylist();
@@ -1774,7 +1804,9 @@ function playTrack(idx) {
 function removeTrack(idx) {
     const removed = tracks[idx];
     if (!removed) return;
-    URL.revokeObjectURL(removed.url);
+    if (removed.isObjectUrl) {
+        URL.revokeObjectURL(removed.url);
+    }
     tracks.splice(idx, 1);
 
     if (tracks.length === 0) {
@@ -1782,9 +1814,9 @@ function removeTrack(idx) {
         stopLocalPlayback();
         localAudio.src = "";
         localVideo.src = "";
-        if (activeMode !== "youtube" && activeMode !== "soundcloud") {
+        if (activeMode !== "youtube") {
             activeMode = "idle";
-            stageBadge.textContent = "READY — Upload MP3/MP4, YouTube, or SoundCloud Link";
+            stageBadge.textContent = "READY — Upload MP3/MP4, Online MP3, or YouTube Link";
         }
         playPauseBtn.textContent = "▶ PLAY";
         seekBar.value = 0;
@@ -1800,16 +1832,21 @@ function removeTrack(idx) {
 }
 
 clearAllBtn.addEventListener("click", () => {
-    tracks.forEach((t) => URL.revokeObjectURL(t.url));
+    tracks.forEach((t) => {
+        if (t.isObjectUrl) URL.revokeObjectURL(t.url);
+    });
     tracks = [];
     currentTrackIndex = -1;
     stopLocalPlayback();
     localAudio.src = "";
     localVideo.src = "";
+    onlineMp3Input.value = "";
+    ytUrlInput.value = "";
     clearYouTube();
-    clearSoundCloud();
+    subtitleCues = [];
+    subFileNameEl.textContent = "No subtitle loaded";
     activeMode = "idle";
-    stageBadge.textContent = "READY — Upload MP3/MP4, YouTube, or SoundCloud Link";
+    stageBadge.textContent = "READY — Upload MP3/MP4, Online MP3, or YouTube Link";
     playPauseBtn.textContent = "▶ PLAY";
     seekBar.value = 0;
     curTimeEl.textContent = "0:00";
@@ -1818,12 +1855,12 @@ clearAllBtn.addEventListener("click", () => {
 });
 
 playPauseBtn.addEventListener("click", () => {
-    if (activeMode === "youtube" || activeMode === "soundcloud") return;
+    if (activeMode === "youtube") return;
     if (currentTrackIndex === -1) {
         if (tracks.length > 0) {
             playTrack(0);
         } else {
-            stageBadge.textContent = "UPLOAD MP3/MP4, YOUTUBE, OR SOUNDCLOUD LINK";
+            stageBadge.textContent = "UPLOAD MP3/MP4, ONLINE MP3, OR YOUTUBE LINK";
         }
         return;
     }
@@ -1851,6 +1888,7 @@ nextTrackBtn.addEventListener("click", () => {
     playTrack(nextIdx);
 });
 
+// Sync seek bar, subtitles & auto-next
 [localAudio, localVideo].forEach((mediaEl) => {
     mediaEl.addEventListener("timeupdate", () => {
         if (mediaEl !== getActiveMediaEl()) return;
@@ -1861,6 +1899,9 @@ nextTrackBtn.addEventListener("click", () => {
         }
         curTimeEl.textContent = formatTime(cur);
         durTimeEl.textContent = formatTime(dur);
+        if (mediaEl === localVideo) {
+            updateSubtitleDisplay(cur);
+        }
     });
     mediaEl.addEventListener("ended", () => {
         if (tracks.length > 1) {
@@ -1873,10 +1914,13 @@ nextTrackBtn.addEventListener("click", () => {
 });
 
 seekBar.addEventListener("input", () => {
-    if (activeMode === "youtube" || activeMode === "soundcloud" || activeMode === "idle") return;
+    if (activeMode === "youtube" || activeMode === "idle") return;
     const el = getActiveMediaEl();
     if (el.duration) {
         el.currentTime = (parseFloat(seekBar.value) / 100) * el.duration;
+        if (el === localVideo) {
+            updateSubtitleDisplay(el.currentTime);
+        }
     }
 });
 
@@ -1892,7 +1936,7 @@ function drawVisualizer() {
 
     ctx.clearRect(0, 0, w, h);
 
-    if (activeMode === "youtube" || activeMode === "soundcloud") return;
+    if (activeMode === "youtube") return;
     if (activeMode === "local-video" && !vizOverlayToggle.checked) return;
 
     const color1 = vizColor1El.value;
@@ -1984,7 +2028,6 @@ function drawVisualizer() {
     ctx.restore();
 }
 
-updateCcUi();
 drawVisualizer();
 </script>
 
