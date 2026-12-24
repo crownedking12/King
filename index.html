@@ -425,26 +425,144 @@ h2 {
     bottom: 14px;
     transform: translateX(-50%);
     z-index: 6;
-    max-width: 90%;
-    padding: 5px 12px;
-    border-radius: 8px;
+    max-width: 92%;
+    padding: 6px 14px;
+    border-radius: 10px;
     background: rgba(4, 0, 14, 0.78);
     border: 1px solid rgba(0, 247, 255, 0.35);
-    color: #ffffff;
-    font-size: 14px;
-    line-height: 1.4;
+    color: var(--sub-color, #ffffff);
+    font-family: Arial, "Noto Sans", "Noto Sans JP", "Noto Sans KR", "Noto Sans SC", "Malgun Gothic", "Meiryo", "Microsoft YaHei", "PingFang SC", sans-serif;
+    font-size: var(--sub-size, 15px);
+    font-weight: 600;
+    line-height: 1.45;
     text-align: center;
     text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
     white-space: pre-line;
+    word-break: break-word;
     pointer-events: none;
     display: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.subtitle-overlay.pos-top {
+    top: 42px;
+    bottom: auto;
+}
+
+.subtitle-overlay.pos-center {
+    top: 50%;
+    bottom: auto;
+    transform: translate(-50%, -50%);
+}
+
+.subtitle-overlay.no-bg {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+}
+
+/* Subtitle visual effects */
+.subtitle-overlay.fx-neon {
+    text-shadow:
+        0 0 6px var(--sub-glow, #00f7ff),
+        0 0 14px var(--sub-glow, #00f7ff),
+        0 0 26px var(--sub-glow, #00f7ff),
+        0 2px 4px rgba(0, 0, 0, 0.95);
+    border-color: var(--sub-glow, #00f7ff);
+    box-shadow: 0 0 16px rgba(0, 247, 255, 0.25);
+}
+
+.subtitle-overlay.fx-fade {
+    animation: subFadeIn 0.35s ease forwards;
+}
+
+.subtitle-overlay.fx-slide {
+    animation: subSlideUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.subtitle-overlay.fx-pop {
+    animation: subPopIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.subtitle-overlay.fx-pulse {
+    text-shadow:
+        0 0 8px var(--sub-glow, #00f7ff),
+        0 0 18px var(--sub-glow, #ff00d4);
+    animation: subGlowPulse 1.1s ease-in-out infinite alternate;
+}
+
+.subtitle-overlay.fx-glitch {
+    text-shadow:
+        -2px 0 #ff00d4,
+        2px 0 #00f7ff,
+        0 2px 6px rgba(0, 0, 0, 0.9);
+    animation: subGlitch 0.45s steps(2, end) infinite;
+}
+
+@keyframes subFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes subSlideUp {
+    from { opacity: 0; transform: translate(-50%, 14px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@keyframes subPopIn {
+    from { opacity: 0; transform: translate(-50%, 0) scale(0.82); }
+    to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+@keyframes subGlowPulse {
+    from {
+        text-shadow: 0 0 6px var(--sub-glow, #00f7ff), 0 0 14px rgba(0, 247, 255, 0.6);
+        transform: translateX(-50%) scale(1);
+    }
+    to {
+        text-shadow: 0 0 12px var(--sub-glow, #00f7ff), 0 0 26px var(--pink);
+        transform: translateX(-50%) scale(1.03);
+    }
+}
+
+@keyframes subGlitch {
+    0%, 100% { text-shadow: -2px 0 #ff00d4, 2px 0 #00f7ff; }
+    50% { text-shadow: 2px 0 #ff00d4, -2px 0 #00f7ff; }
 }
 
 .media-stage:fullscreen .subtitle-overlay,
 .media-stage:-webkit-full-screen .subtitle-overlay {
     bottom: 34px;
-    font-size: 20px;
+    font-size: calc(var(--sub-size, 15px) + 6px);
     padding: 8px 18px;
+}
+
+.media-stage:fullscreen .subtitle-overlay.pos-top,
+.media-stage:-webkit-full-screen .subtitle-overlay.pos-top {
+    top: 52px;
+    bottom: auto;
+}
+
+.sub-lang-badge {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    color: #080014;
+    background: linear-gradient(90deg, var(--cyan), var(--pink));
+    margin-left: 6px;
+}
+
+.sub-live-status {
+    font-size: 10px;
+    color: #a9a9c2;
+}
+
+.sub-live-status.listening {
+    color: var(--cyan);
+    font-weight: bold;
 }
 
 .stage-badge {
@@ -965,25 +1083,75 @@ h2 {
             <button type="button" class="btn-outline" id="fullscreenTransportBtn" title="Fullscreen Video">⛶ FULL VIDEO</button>
         </div>
 
-        <!-- Subtitle Controls (for Video) -->
+        <!-- Subtitle Controls (Effects + Multi-Language + Live CC) -->
         <div class="panel-section">
             <div class="panel-title">
-                <span>VIDEO SUBTITLES (.SRT / .VTT)</span>
+                <span>SUBTITLES &amp; EFFECTS <span class="sub-lang-badge" id="subLangBadge">AUTO</span></span>
                 <div class="upload-actions" style="margin-bottom:0;">
                     <input
                         type="file"
                         id="subtitleUpload"
-                        accept=".srt,.vtt,text/vtt,application/x-subrip"
+                        accept=".srt,.vtt,.txt,text/vtt,application/x-subrip"
                         hidden
                     >
-                    <button type="button" class="btn-outline" id="uploadSubBtn">+ LOAD SUBTITLE</button>
+                    <button type="button" class="btn-outline" id="uploadSubBtn">+ LOAD .SRT/.VTT</button>
+                    <button type="button" class="btn-outline" id="liveSubBtn" title="Live Speech-to-Text subtitles via browser microphone">🎙 LIVE CC</button>
                     <button type="button" class="btn-outline active" id="toggleSubBtn">CC ON</button>
                     <button type="button" class="btn-outline btn-danger" id="clearSubBtn" style="padding:4px 10px;">CLEAR SUB</button>
                 </div>
             </div>
+            <div class="custom-controls" style="margin-bottom:8px;">
+                <label>
+                    Language
+                    <select id="subLangSelect">
+                        <option value="auto">Auto-Detect</option>
+                        <option value="en-US">English</option>
+                        <option value="fil-PH">Tagalog / Filipino</option>
+                        <option value="ko-KR">Korean (한국어)</option>
+                        <option value="ja-JP">Japanese (日本語)</option>
+                        <option value="zh-CN">Chinese (中文)</option>
+                    </select>
+                </label>
+                <label>
+                    Effect
+                    <select id="subEffectSelect">
+                        <option value="none">Classic</option>
+                        <option value="neon" selected>Neon Glow</option>
+                        <option value="fade">Fade In</option>
+                        <option value="slide">Slide Up</option>
+                        <option value="pop">Pop / Bounce</option>
+                        <option value="typewriter">Typewriter</option>
+                        <option value="pulse">Karaoke Pulse</option>
+                        <option value="glitch">Cyber Glitch</option>
+                    </select>
+                </label>
+                <label>
+                    Position
+                    <select id="subPosSelect">
+                        <option value="bottom" selected>Bottom</option>
+                        <option value="center">Center</option>
+                        <option value="top">Top</option>
+                    </select>
+                </label>
+                <label>
+                    Size
+                    <input type="range" id="subSizeRange" min="12" max="28" value="15" step="1" style="width:65px;">
+                </label>
+                <label>
+                    Text
+                    <input type="color" id="subColorInput" value="#ffffff">
+                </label>
+                <label>
+                    Glow
+                    <input type="color" id="subGlowInput" value="#00f7ff">
+                </label>
+                <label style="cursor:pointer;">
+                    <input type="checkbox" id="subBgToggle" checked> Box BG
+                </label>
+            </div>
             <div class="sub-row">
                 <span class="sub-file-name" id="subFileName">No subtitle loaded</span>
-                <span class="yt-hint" style="margin-top:0;">Subtitles display over playing MP4 videos (including fullscreen).</span>
+                <span class="sub-live-status" id="subLiveStatus">UTF-8 ready: EN · TL · KO · JA · ZH</span>
             </div>
         </div>
 
@@ -1221,9 +1389,146 @@ let currentTrackIndex = -1;
 let activeMode = "idle"; // 'idle' | 'local-audio' | 'local-video' | 'youtube'
 let nextTrackId = 1;
 
-// Subtitle state
+// Subtitle state & elements
 let subtitleCues = []; // [{ start, end, text }]
 let subtitlesEnabled = true;
+let lastCueText = "";
+let typewriterTimer = null;
+
+const liveSubBtn = document.getElementById("liveSubBtn");
+const subLangSelect = document.getElementById("subLangSelect");
+const subLangBadge = document.getElementById("subLangBadge");
+const subEffectSelect = document.getElementById("subEffectSelect");
+const subPosSelect = document.getElementById("subPosSelect");
+const subSizeRange = document.getElementById("subSizeRange");
+const subColorInput = document.getElementById("subColorInput");
+const subGlowInput = document.getElementById("subGlowInput");
+const subBgToggle = document.getElementById("subBgToggle");
+const subLiveStatus = document.getElementById("subLiveStatus");
+
+// Live Speech Recognition state
+let recognition = null;
+let isLiveSubActive = false;
+
+const LANG_LABELS = {
+    "auto": "AUTO",
+    "en-US": "EN",
+    "fil-PH": "TL",
+    "ko-KR": "KO",
+    "ja-JP": "JA",
+    "zh-CN": "ZH"
+};
+
+function detectLanguage(text) {
+    if (!text) return "en-US";
+    // Hangul (Korean)
+    if (/[\uAC00-\uD7AF\u1100-\u11FF\u3130-\u318F]/.test(text)) return "ko-KR";
+    // Hiragana / Katakana (Japanese)
+    if (/[\u3040-\u309F\u30A0-\u30FF]/.test(text)) return "ja-JP";
+    // CJK Unified Ideographs (Chinese)
+    if (/[\u4E00-\u9FFF]/.test(text)) return "zh-CN";
+    // Common Tagalog / Filipino words heuristic
+    const tlWords = /\b(ang|ng|sa|mga|ako|ikaw|siya|tayo|kami|sila|hindi|oo|lang|naman|pero|kasi|para|yung|ito|iyan|iyon|walang|may|nag|mag|kumain|mahal|salamat|kamusta|po|opo|din|rin|ba)\b/i;
+    if (tlWords.test(text)) return "fil-PH";
+    return "en-US";
+}
+
+function applySubtitleStyling() {
+    subtitleOverlay.style.setProperty("--sub-size", subSizeRange.value + "px");
+    subtitleOverlay.style.setProperty("--sub-color", subColorInput.value);
+    subtitleOverlay.style.setProperty("--sub-glow", subGlowInput.value);
+
+    subtitleOverlay.classList.toggle("no-bg", !subBgToggle.checked);
+    subtitleOverlay.classList.remove("pos-top", "pos-center");
+    if (subPosSelect.value === "top") subtitleOverlay.classList.add("pos-top");
+    else if (subPosSelect.value === "center") subtitleOverlay.classList.add("pos-center");
+
+    const selectedLang = subLangSelect.value;
+    if (selectedLang !== "auto") {
+        subtitleOverlay.setAttribute("lang", selectedLang);
+        subLangBadge.textContent = LANG_LABELS[selectedLang] || "SUB";
+    } else if (lastCueText) {
+        const detected = detectLanguage(lastCueText);
+        subtitleOverlay.setAttribute("lang", detected);
+        subLangBadge.textContent = LANG_LABELS[detected] || "AUTO";
+    } else {
+        subLangBadge.textContent = "AUTO";
+    }
+}
+
+function renderSubtitleText(text) {
+    if (!text) {
+        if (typewriterTimer) {
+            clearInterval(typewriterTimer);
+            typewriterTimer = null;
+        }
+        lastCueText = "";
+        subtitleOverlay.style.display = "none";
+        subtitleOverlay.textContent = "";
+        return;
+    }
+
+    const isNewCue = text !== lastCueText;
+    lastCueText = text;
+    applySubtitleStyling();
+
+    if (isNewCue) {
+        const fx = subEffectSelect.value;
+        subtitleOverlay.classList.remove("fx-neon", "fx-fade", "fx-slide", "fx-pop", "fx-pulse", "fx-glitch");
+        if (typewriterTimer) {
+            clearInterval(typewriterTimer);
+            typewriterTimer = null;
+        }
+        // Trigger CSS animation reflow
+        void subtitleOverlay.offsetWidth;
+
+        if (fx === "neon") subtitleOverlay.classList.add("fx-neon");
+        else if (fx === "fade") subtitleOverlay.classList.add("fx-fade");
+        else if (fx === "slide") subtitleOverlay.classList.add("fx-slide");
+        else if (fx === "pop") subtitleOverlay.classList.add("fx-pop");
+        else if (fx === "pulse") subtitleOverlay.classList.add("fx-pulse");
+        else if (fx === "glitch") subtitleOverlay.classList.add("fx-glitch");
+
+        if (fx === "typewriter") {
+            subtitleOverlay.textContent = "";
+            let idx = 0;
+            const chars = Array.from(text); // Unicode-safe for KO/JA/ZH
+            const stepMs = Math.max(18, Math.min(55, Math.floor(900 / Math.max(1, chars.length))));
+            typewriterTimer = setInterval(() => {
+                idx += 1;
+                subtitleOverlay.textContent = chars.slice(0, idx).join("");
+                if (idx >= chars.length) {
+                    clearInterval(typewriterTimer);
+                    typewriterTimer = null;
+                }
+            }, stepMs);
+        } else {
+            subtitleOverlay.textContent = text;
+        }
+    }
+
+    subtitleOverlay.style.display = "block";
+}
+
+// Re-apply style changes immediately
+[subSizeRange, subColorInput, subGlowInput, subBgToggle, subPosSelect, subLangSelect].forEach((el) => {
+    el.addEventListener("input", applySubtitleStyling);
+    el.addEventListener("change", () => {
+        applySubtitleStyling();
+        if (isLiveSubActive && el === subLangSelect) {
+            stopLiveSubtitles();
+            startLiveSubtitles();
+        }
+    });
+});
+
+subEffectSelect.addEventListener("change", () => {
+    if (lastCueText) {
+        const current = lastCueText;
+        lastCueText = "";
+        renderSubtitleText(current);
+    }
+});
 
 // 5-band Equalizer presets (gains in dB at [60Hz, 230Hz, 910Hz, 3.6kHz, 14kHz])
 const EQ_FREQUENCIES = [60, 230, 910, 3600, 14000];
@@ -1362,21 +1667,87 @@ function parseSubtitles(text) {
 }
 
 function updateSubtitleDisplay(currentTime) {
-    if (activeMode !== "local-video" || !subtitlesEnabled || subtitleCues.length === 0) {
-        subtitleOverlay.style.display = "none";
-        subtitleOverlay.textContent = "";
+    if (isLiveSubActive) return;
+    if ((activeMode !== "local-video" && activeMode !== "local-audio") || !subtitlesEnabled || subtitleCues.length === 0) {
+        renderSubtitleText("");
         return;
     }
 
     const activeCue = subtitleCues.find((c) => currentTime >= c.start && currentTime <= c.end);
     if (activeCue) {
-        subtitleOverlay.textContent = activeCue.text;
-        subtitleOverlay.style.display = "block";
+        renderSubtitleText(activeCue.text);
     } else {
-        subtitleOverlay.style.display = "none";
-        subtitleOverlay.textContent = "";
+        renderSubtitleText("");
     }
 }
+
+// ===== Live Speech-to-Text Subtitles (Web Speech API) =====
+function startLiveSubtitles() {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+        subLiveStatus.textContent = "Live CC not supported in this browser (use Chrome/Edge)";
+        subLiveStatus.classList.remove("listening");
+        return;
+    }
+
+    recognition = new SpeechRecognition();
+    recognition.continuous = true;
+    recognition.interimResults = true;
+    const chosenLang = subLangSelect.value === "auto" ? "en-US" : subLangSelect.value;
+    recognition.lang = chosenLang;
+
+    recognition.onstart = () => {
+        isLiveSubActive = true;
+        liveSubBtn.classList.add("active");
+        liveSubBtn.textContent = "⏹ STOP LIVE";
+        subLiveStatus.textContent = `Listening (${LANG_LABELS[chosenLang] || chosenLang})...`;
+        subLiveStatus.classList.add("listening");
+    };
+
+    recognition.onresult = (event) => {
+        if (!subtitlesEnabled) return;
+        let transcript = "";
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+            transcript += event.results[i][0].transcript;
+        }
+        renderSubtitleText(transcript.trim());
+    };
+
+    recognition.onerror = (event) => {
+        subLiveStatus.textContent = `Live CC error: ${event.error}`;
+        subLiveStatus.classList.remove("listening");
+    };
+
+    recognition.onend = () => {
+        if (isLiveSubActive) {
+            try { recognition.start(); } catch (e) {}
+        }
+    };
+
+    try {
+        recognition.start();
+    } catch (e) {
+        subLiveStatus.textContent = "Could not start Live CC (check mic permission)";
+    }
+}
+
+function stopLiveSubtitles() {
+    isLiveSubActive = false;
+    liveSubBtn.classList.remove("active");
+    liveSubBtn.textContent = "🎙 LIVE CC";
+    subLiveStatus.textContent = "UTF-8 ready: EN · TL · KO · JA · ZH";
+    subLiveStatus.classList.remove("listening");
+    if (recognition) {
+        try { recognition.stop(); } catch (e) {}
+        recognition = null;
+    }
+    renderSubtitleText("");
+}
+
+liveSubBtn.addEventListener("click", () => {
+    if (isLiveSubActive) stopLiveSubtitles();
+    else startLiveSubtitles();
+});
 
 uploadSubBtn.addEventListener("click", () => subtitleUpload.click());
 
@@ -1392,13 +1763,18 @@ subtitleUpload.addEventListener("change", (event) => {
             subtitlesEnabled = true;
             toggleSubBtn.classList.add("active");
             toggleSubBtn.textContent = "CC ON";
+            const sample = cues.slice(0, 5).map((c) => c.text).join(" ");
+            const detected = detectLanguage(sample);
+            if (subLangSelect.value === "auto") {
+                subLangBadge.textContent = LANG_LABELS[detected] || "AUTO";
+            }
             subFileNameEl.textContent = `Loaded: ${file.name} (${cues.length} lines)`;
-            updateSubtitleDisplay(localVideo.currentTime || 0);
+            updateSubtitleDisplay(getActiveMediaEl().currentTime || 0);
         } else {
             subFileNameEl.textContent = `No valid subtitle cues found in ${file.name}`;
         }
     };
-    reader.readAsText(file);
+    reader.readAsText(file, "UTF-8");
     subtitleUpload.value = "";
 });
 
@@ -1406,15 +1782,21 @@ toggleSubBtn.addEventListener("click", () => {
     subtitlesEnabled = !subtitlesEnabled;
     toggleSubBtn.classList.toggle("active", subtitlesEnabled);
     toggleSubBtn.textContent = subtitlesEnabled ? "CC ON" : "CC OFF";
-    updateSubtitleDisplay(localVideo.currentTime || 0);
+    if (!subtitlesEnabled) {
+        renderSubtitleText("");
+    } else {
+        updateSubtitleDisplay(getActiveMediaEl().currentTime || 0);
+    }
 });
 
 clearSubBtn.addEventListener("click", () => {
+    if (isLiveSubActive) stopLiveSubtitles();
     subtitleCues = [];
     subFileNameEl.textContent = "No subtitle loaded";
-    subtitleOverlay.style.display = "none";
-    subtitleOverlay.textContent = "";
+    renderSubtitleText("");
 });
+
+applySubtitleStyling();
 
 // ===== Download Currently Playing Video / Audio =====
 downloadBtn.addEventListener("click", () => {
@@ -1899,9 +2281,7 @@ nextTrackBtn.addEventListener("click", () => {
         }
         curTimeEl.textContent = formatTime(cur);
         durTimeEl.textContent = formatTime(dur);
-        if (mediaEl === localVideo) {
-            updateSubtitleDisplay(cur);
-        }
+        updateSubtitleDisplay(cur);
     });
     mediaEl.addEventListener("ended", () => {
         if (tracks.length > 1) {
@@ -1918,9 +2298,7 @@ seekBar.addEventListener("input", () => {
     const el = getActiveMediaEl();
     if (el.duration) {
         el.currentTime = (parseFloat(seekBar.value) / 100) * el.duration;
-        if (el === localVideo) {
-            updateSubtitleDisplay(el.currentTime);
-        }
+        updateSubtitleDisplay(el.currentTime);
     }
 });
 
